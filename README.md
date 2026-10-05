@@ -6,15 +6,16 @@ Projeto final das disciplinas **Linguagens de Programação** e **Aplicações p
 
 ## Integrantes da equipe
 
-- [Nome completo do aluno 1]
-- [Nome completo do aluno 2]
-- [Nome completo do aluno 3]
-- [Nome completo do aluno 4]
+- BRENO LESSA MALACHIAS
+- EDUARDO DAVI CANDIDO OLIVEIRA
+- FELIPE CRISPIM GOMES
+- LEANDRO LUCAS GOMES DE SALES
+- MATHEUS HENRIQUE BERNARDINO DA SILVA
 
 ## Professores responsáveis
 
-- [Nome completo do professor]
-- [Nome completo do segundo professor, se houver]
+- William Geraldo Salum
+- Danilo Boechat Seufitelli
 
 ## Como utilizar
 
