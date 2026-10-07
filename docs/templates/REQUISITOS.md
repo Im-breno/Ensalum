@@ -1,25 +1,35 @@
-# Requisitos — {{nome do sistema}}
+# Requisitos — Ensalum (Sistema de Gestão de Ensalamento)
 
 > Remova as instruções após o preenchimento. Escreva os requisitos com base no tema da equipe.
 
 ## Visão e escopo
 
-Explique qual problema o sistema resolve, quem o utiliza e o que está fora do escopo.
+O Sistema resolve o problema de organizar, gerir e distribuir, de forma eficiente e sem conflitos, turmas, professores, disciplinas e horários em uma instituição de ensino.
 
 ## Atores
 
 | Ator | Descrição e permissões |
 |---|---|
-| {{ator 1}} | {{o que pode fazer}} |
-| {{ator 2}} | {{o que pode fazer}} |
+| Professor | Consultar salas com filtros de busca, realizar e cancelar reservas de salas e organizar a própria agenda de horários |
+| Aluno | Consultar salas com filtros de busca |
+| Admin | Poderá inserir novos professores e salas no sistema (por enquanto) |
 
 ## Requisitos funcionais
 
 Use identificadores únicos (`RF01`, `RF02`...) e frases que possam ser verificadas.
 
-- RF01 — O sistema deve {{ação observável}}.
-- RF02 — O sistema deve {{ação observável}}.
-- RF03 — O sistema deve {{ação observável}}.
+- RF01 — O sistema deve permitir a autenticação de usuários.
+- RF02 — O sistema deve permitir o cadastro e login de professores.
+- RF03 — O sistema deve permitir o cadastro e login de alunos.
+- RF04 — O sistema deve permitir o cadastro e login de administrador.
+- RF05 — O sistema deve permitir a reserva de salas em horários disponíveis
+- RF06 — O sistema deve permitir o cancelamento de uma reserva anterior
+- RF07 — O sistema deve permitir a consulta de salas com filtro de busca
+- RF08 — O sistema deve permitir a consulta da agenda do usuário
+- RF09 — O sistema deve permitir cadastrar os recursos disponíveis em cada sala
+- RF10 — O sistema deve permitir alterar e excluir salas cadastradas.
+- CONTINUAR DEPOIS
+
 
 ## Dados principais
 
