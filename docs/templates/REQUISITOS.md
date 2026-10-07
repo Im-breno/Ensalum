@@ -1,6 +1,4 @@
-# Requisitos — Ensalum (Sistema de Gestão de Ensalamento)
-
-> Remova as instruções após o preenchimento. Escreva os requisitos com base no tema da equipe.
+# Requisitos — Ensalum (nome temporário)
 
 ## Visão e escopo
 
@@ -16,19 +14,16 @@ O Sistema resolve o problema de organizar, gerir e distribuir, de forma eficient
 
 ## Requisitos funcionais
 
-Use identificadores únicos (`RF01`, `RF02`...) e frases que possam ser verificadas.
-
 - RF01 — O sistema deve permitir a autenticação de usuários.
 - RF02 — O sistema deve permitir o cadastro e login de professores.
 - RF03 — O sistema deve permitir o cadastro e login de alunos.
 - RF04 — O sistema deve permitir o cadastro e login de administrador.
-- RF05 — O sistema deve permitir a reserva de salas em horários disponíveis
-- RF06 — O sistema deve permitir o cancelamento de uma reserva anterior
-- RF07 — O sistema deve permitir a consulta de salas com filtro de busca
-- RF08 — O sistema deve permitir a consulta da agenda do usuário
-- RF09 — O sistema deve permitir cadastrar os recursos disponíveis em cada sala
-- RF10 — O sistema deve permitir alterar e excluir salas cadastradas.
-- CONTINUAR DEPOIS
+- RF05 — O sistema deve permitir ao professor reservar salas em horários livres.
+- RF06 — O sistema deve permitir ao professor cancelar reservas já feitas.
+- RF07 — O sistema deve permitir a consulta de salas com filtro de busca.
+- RF08 — O sistema deve permitir ao professor consultar sua própria agenda.
+- RF09 — O sistema deve permitir ao professor a visualização de sua própria agenda.
+- (mais?)
 
 
 ## Dados principais
@@ -40,14 +35,27 @@ Use identificadores únicos (`RF01`, `RF02`...) e frases que possam ser verifica
 
 ## Requisitos não funcionais
 
-- RNF01 — {{restrição de segurança, desempenho, acessibilidade ou tecnologia}}.
-- RNF02 — {{restrição}}.
-- RNF03 — {{restrição}}.
+- RNF01 — O sistema deverá ser desenvolvido utilizando a linguagem Java.
+- RNF02 — O sistema deverá utilizar o framework Spring Boot.
+- RNF03 — O sistema deverá utilizar o banco de dados MySQL para armazenamento (a confirmar).
+- RNF04 — O sistema deverá ser arquitetado no padrão MVC.
+- RNF05 — O sistema deverá seguir os princípios e boas práticas da Orientação à Objetos, respeitando os princípios SOLID.
+- RNF06 — O sistema deverá possuir um conjunto de testes.
+- RNF07 — O sistema deverá apresentar um layout organizado através de um sistema de abas para navegação.
+- (mais?)
 
 ## Regras de negócio
 
-- RN01 — {{regra específica do domínio}}.
-- RN02 — {{regra específica do domínio}}.
+- RN01 — Um usuário não deverá acessar o sistema sem devida autenticação e login.
+- RN02 — Um professor não poderá reservar uma sala já ocupada no respectivo horário.
+- RN03 — Um visitante não poderá fazer reservas de salas.
+- RN04 — Um usuário não poderá ter acesso às informações de login de outro usuário.
+- RN05 — Um visitante não poderá alterar a agenda de um professor.
+- RN06 — Um professor não poderá alterar a agenda de outro professor.
+- RN07 — Um professor não poderá reservar mais de uma sala para o mesmo horário.
+- RN08 — Um professor não poderá ultrapassar o limite de reservas para um mesmo dia.
+- RN09 — Um professor não poderá reservar uma sala com um tempo de antecedência maior que o limite.
+- (mais?)
 
 ## Critérios de aceite
 
