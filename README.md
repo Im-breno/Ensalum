@@ -1,6 +1,6 @@
-# Ensallum
+# Ensalum
 
-[Escreva um ou dois parágrafos resumindo o problema, o público e o objetivo do sistema.]
+O sistema de ensalamento busca otimizar a gestão das salas de uma instituição de ensino, facilitando a consulta de espaços disponíveis e evitando conflitos de horários e reservas. Destinado a professores, alunos e administradores, o sistema permitirá consultar salas por filtros, realizar e cancelar reservas e gerenciar salas, professores e reservas, contribuindo para uma utilização mais eficiente e organizada dos espaços físicos.
 
 Projeto final das disciplinas **Linguagens de Programação** e **Aplicações para Web**.
 
