@@ -11,6 +11,7 @@ body {
     font-family: 'IBM Plex Mono', monospace;
     background-color: #d8d8d8;
     color: #454545;
+    overflow-x: hidden;
 }
 
 a {
@@ -24,13 +25,18 @@ a {
 
 /* Menu lateral */
 .menu {
-    width: 245px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
     background-color: #454545;
     color: #eeeeee;
     padding: 25px 17px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    z-index: 10;
 }
 
 .logo {
@@ -120,6 +126,8 @@ a {
 .conteudo {
     flex: 1;
     min-width: 0;
+    margin-left: 200px;
+    width: calc(100% - 200px);
 }
 
 .topo {
@@ -332,8 +340,15 @@ tbody tr:hover {
     }
 
     .menu {
+        position: static;
         width: 100%;
+        height: auto;
         padding: 18px;
+    }
+
+    .conteudo {
+        margin-left: 0;
+        width: 100%;
     }
 
     .logo {
