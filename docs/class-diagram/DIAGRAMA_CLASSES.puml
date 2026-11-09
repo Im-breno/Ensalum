@@ -1,0 +1,177 @@
+@startuml diagrama_classes_ensalum
+title Ensalum - Diagrama de classes
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+top to bottom direction
+
+' ===================== Controllers =====================
+class AuthController <<RestController>> {
+  -authService: AuthService
+  +login(LoginRequest): TokenResponse
+}
+
+class ProfessorController <<RestController>> {
+  -professorService: ProfessorService
+  +cadastrar(ProfessorRequest): ProfessorResponse
+  +listar(): List<ProfessorResponse>
+  +desativar(id: Long)
+}
+
+class SalaController <<RestController>> {
+  -salaService: SalaService
+  +cadastrar(SalaRequest): SalaResponse
+  +buscar(SalaFiltro): List<SalaResponse>
+  +detalhar(id: Long, data: LocalDate): SalaDetalheResponse
+}
+
+class RecursoSalaController <<RestController>> {
+  -recursoSalaService: RecursoSalaService
+  +criar(RecursoSalaRequest): RecursoSalaResponse
+  +excluir(id: Long)
+  +listar(): List<RecursoSalaResponse>
+}
+
+class ReservaController <<RestController>> {
+  -reservaService: ReservaService
+  +reservar(ReservaRequest): ReservaResponse
+  +cancelar(id: Long)
+  +minhaAgenda(inicio: LocalDate, fim: LocalDate): List<ReservaResponse>
+  +listarTodas(): List<ReservaResponse>
+}
+
+' ===================== Services =====================
+class AuthService <<Service>> {
+  -professorRepository: ProfessorRepository
+  +autenticar(email: String, senha: String): TokenResponse
+}
+
+class ProfessorService <<Service>> {
+  -professorRepository: ProfessorRepository
+  +cadastrar(ProfessorRequest): Professor
+  +listar(): List<Professor>
+  +desativar(id: Long)
+}
+
+class SalaService <<Service>> {
+  -salaRepository: SalaRepository
+  -recursoSalaRepository: RecursoSalaRepository
+  +cadastrar(SalaRequest): Sala
+  +buscarComFiltros(SalaFiltro): List<Sala>
+  +detalhar(id: Long, data: LocalDate): Sala
+}
+
+class RecursoSalaService <<Service>> {
+  -recursoSalaRepository: RecursoSalaRepository
+  +criar(RecursoSalaRequest): RecursoSala
+  +excluir(id: Long)
+  +listar(): List<RecursoSala>
+}
+
+class ReservaService <<Service>> {
+  -reservaRepository: ReservaRepository
+  -salaRepository: SalaRepository
+  -professorRepository: ProfessorRepository
+  +reservar(ReservaRequest): Reserva
+  +cancelar(id: Long, solicitante: Professor)
+  +agendaDoProfessor(id: Long, ini: LocalDate, fim: LocalDate): List<Reserva>
+  -validarAntecedencia(data: LocalDate)
+  -validarConflitoSala(r: Reserva)
+  -validarConflitoProfessor(r: Reserva)
+}
+
+' ===================== Repositories =====================
+interface ProfessorRepository <<Repository>> {
+  +findByEmail(String): Optional<Professor>
+}
+
+interface SalaRepository <<Repository>> {
+  +buscarPorFiltros(SalaFiltro): List<Sala>
+}
+
+interface RecursoSalaRepository <<Repository>> {
+  +estaEmUso(id: Long): boolean
+}
+
+interface ReservaRepository <<Repository>> {
+  +existeConflitoSala(salaId: Long, data: LocalDate, ini: LocalTime, fim: LocalTime): boolean
+  +existeConflitoProfessor(profId: Long, data: LocalDate, ini: LocalTime, fim: LocalTime): boolean
+  +findByProfessorIdAndDataBetween(profId: Long, ini: LocalDate, fim: LocalDate): List<Reserva>
+}
+
+' ===================== Entities =====================
+class Professor <<Entity>> {
+  -id: Long
+  -nome: String
+  -email: String
+  -senha: String
+  -isAtivo: boolean
+  -perfil: Perfil
+  -reservas: Set<Reserva>
+}
+
+class Reserva <<Entity>> {
+  -id: Long
+  -sala: Sala
+  -professor: Professor
+  -data: LocalDate
+  -horarioInicial: LocalTime
+  -horarioFinal: LocalTime
+  -status: StatusReserva
+}
+
+class Sala <<Entity>> {
+  -id: Long
+  -nome: String
+  -capacidadeMaxima: int
+  -recursos: Set<RecursoSala>
+}
+
+class RecursoSala <<Entity>> {
+  -id: Long
+  -nome: String
+  -descricao: String
+}
+
+enum StatusReserva {
+  CONFIRMADA
+  CANCELADA
+}
+
+enum Perfil {
+  PROFESSOR
+  ADMIN
+}
+
+' ===================== Controller -> Service =====================
+AuthController --> AuthService
+ProfessorController --> ProfessorService
+SalaController --> SalaService
+RecursoSalaController --> RecursoSalaService
+ReservaController --> ReservaService
+
+' ===================== Service -> Repository =====================
+AuthService --> ProfessorRepository
+ProfessorService --> ProfessorRepository
+SalaService --> SalaRepository
+SalaService --> RecursoSalaRepository
+RecursoSalaService --> RecursoSalaRepository
+ReservaService --> ReservaRepository
+ReservaService --> SalaRepository
+ReservaService --> ProfessorRepository
+
+' ===================== Repository -> Entity =====================
+ProfessorRepository ..> Professor
+SalaRepository ..> Sala
+RecursoSalaRepository ..> RecursoSala
+ReservaRepository ..> Reserva
+
+' ===================== Entidades =====================
+Professor "1" *-- "0..*" Reserva
+Reserva "0..*" --> "1" Sala
+Sala "0..*" --> "0..*" RecursoSala
+Reserva --> StatusReserva
+Professor --> Perfil
+
+@enduml
