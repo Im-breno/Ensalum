@@ -53,4 +53,32 @@ public class SalaService {
     }
 
     // TODO: Terminar CRUD
+
+    public void excluirSala(Integer id) throws NotFoundException {
+        SalaEntity sala = salaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Sala não encontrada"));
+
+        salaRepository.delete(sala);
+    }
+
+    public void atualizarSala(Integer id, SalaDto salaDto) throws NotFoundException {
+        SalaEntity sala = salaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Sala não encontrada"));
+
+        sala.setNome(salaDto.getNome());
+        sala.setCapacidadeMaxima(salaDto.getCapacidadeMaxima());
+
+        Set<RecursoSalaEntity> recursos = new HashSet<>();
+
+        for (Integer recursoId : salaDto.getRecursosId()){
+            RecursoSalaEntity recurso = recursoSalaRepository.findById(recursoId)
+                    .orElseThrow(() -> new NotFoundException("Recurso não encontrado"));
+
+            recursos.add(recurso);
+        }
+
+        sala.setRecursos(recursos);
+
+        salaRepository.save(sala);
+    }
 }

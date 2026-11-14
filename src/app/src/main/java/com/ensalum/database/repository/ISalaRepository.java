@@ -13,8 +13,8 @@ public interface ISalaRepository extends JpaRepository<SalaEntity, Integer> {
 
     Optional<SalaEntity> findByNome(String nome);
 
-    // se pa fazer um find all pageble
-    // List<SalaEntity> findAll();
+     // se pa fazer um find all pageble
+     List<SalaEntity> findAll();
 
     void deleteById(Integer id);
 

@@ -35,5 +35,17 @@ public class SalaController {
         salaService.criarSala(salaDto);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluirSala(@PathVariable Integer id) throws NotFoundException {
+        salaService.excluirSala(id);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public void atualizarSala(@PathVariable Integer id, @RequestBody @Valid SalaDto salaDto) throws NotFoundException {
+        salaService.atualizarSala(id, salaDto);
+    }
+
 
 }
