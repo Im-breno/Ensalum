@@ -27,11 +27,10 @@ public class SalaEntity {
     private Integer capacidadeMaxima;
 
 
-    //? Ta certo isso?
     @OneToMany(mappedBy = "sala")
     private Set<ReservaEntity> reservas;
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH})
     @JoinTable(
             name = "sala_recurso",
             joinColumns = @JoinColumn(name = "sala_id"),

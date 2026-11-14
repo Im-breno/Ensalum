@@ -52,8 +52,6 @@ public class SalaService {
 
     }
 
-    // TODO: Terminar CRUD
-
     public void excluirSala(Integer id) throws NotFoundException {
         SalaEntity sala = salaRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Sala não encontrada"));
