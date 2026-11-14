@@ -1,22 +1,71 @@
-//package com.teste.IDKB.service;
-//
-//import com.teste.IDKB.database.model.ProfessorModel;
-//import org.springframework.stereotype.Service;
-//
-//import java.util.ArrayList;
-//import java.util.List;
-//
-//@Service
-//public class ProfessorService {
-//    private static final List<ProfessorModel> PROFESSORES = new ArrayList<>();
-//    static {
-//        PROFESSORES.add(ProfessorModel.builder().nome("Javalider").id(0).build());
-//        PROFESSORES.add(ProfessorModel.builder().nome("Javalarper").id(1).build());
-//        PROFESSORES.add(ProfessorModel.builder().nome("Javali").id(2).build());
-//        PROFESSORES.add(ProfessorModel.builder().nome("Javalipe").id(3).build());
-//        PROFESSORES.add(ProfessorModel.builder().nome("Javalógico").id(4).build());
-//    }
-//    public List<ProfessorModel> findAll() {
-//        return PROFESSORES;
-//    }
-//}
+package com.ensalum.service;
+
+
+import com.ensalum.database.model.ProfessorEntity;
+import com.ensalum.database.model.ReservaEntity;
+import com.ensalum.database.repository.IProfessorRepository;
+import com.ensalum.dto.ProfessorDto;
+import com.ensalum.exception.BadRequestException;
+import com.ensalum.exception.NotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.aspectj.weaver.ast.Not;
+import org.springframework.stereotype.Service;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+@Service
+@RequiredArgsConstructor
+public class ProfessorService {
+
+    private final IProfessorRepository professorRepository;
+
+    public List<ProfessorEntity> findAll() {
+        return professorRepository.findAll();
+    }
+
+
+    // cria
+    public void criarProfessor(ProfessorDto professorDto) throws BadRequestException {
+        ProfessorEntity professor = professorRepository.findByEmail(professorDto.getEmail()).orElse(null);
+
+        if (professor != null){
+            throw new BadRequestException("Professor já existe");
+        }
+
+        professor = ProfessorEntity.builder()
+                .email(professorDto.getEmail())
+                .nome(professorDto.getNome())
+                .senha(professorDto.getSenha()) // TODO Fazer Hash depois
+                .reservas(null)
+                .isAtivo(true)
+                .build();
+        professorRepository.save(professor);
+    }
+
+    //delete
+    public void desativarProfessor(Integer id) throws NotFoundException, BadRequestException { //throws exceção
+
+        ProfessorEntity professor = buscarProfessorPorId(id);
+
+        if (!professor.isAtivo()) {
+           throw new BadRequestException("Professor já está inativo");
+        }
+
+        professor.setAtivo(false);
+        professorRepository.save(professor);
+
+    }
+
+    //get
+    public List<ProfessorEntity> listarProfessores() {
+        return professorRepository.findAll();
+    }
+
+    public ProfessorEntity buscarProfessorPorId(Integer id) throws NotFoundException {
+        return professorRepository.findById(id).orElseThrow(() -> new NotFoundException("Professor não encontrado"));
+    }
+
+}

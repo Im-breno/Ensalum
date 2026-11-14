@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.util.List;
+import java.util.Set;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,5 +21,5 @@ public class SalaDto {
     @NotNull
     private Integer capacidadeMaxima;
 
-    private List<Integer> recursosId;
+    private Set<Integer> recursosId;
 }
