@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -34,6 +33,7 @@
                 <a href="#inicio" class="ativo">Visão geral</a>
                 <a href="#salas">Salas</a>
                 <a href="#professores">Professores</a>
+                <a href="#recursos">Recursos</a>
                 <a href="#reservas">Reservas</a>
             </nav>
 
@@ -72,7 +72,6 @@
                         </p>
                     </div>
 
-                    <a href="#salas" class="botao">+ Cadastrar sala</a>
                 </div>
 
                 <!-- Informações principais -->
@@ -113,7 +112,7 @@
                             <h2>Reservas recentes</h2>
                         </div>
 
-                        <a href="#reservas">Ver todas ↗</a>
+                        <a href="#reservas" id="ver-todas">Ver todas ↗</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -125,7 +124,6 @@
                                     <th>PROFESSOR</th>
                                     <th>DATA</th>
                                     <th>HORÁRIO</th>
-                                    <th>STATUS</th>
                                 </tr>
                             </thead>
 
@@ -135,7 +133,6 @@
                                     <td>Mariana Costa</td>
                                     <td>23/10/2026</td>
                                     <td>08:00–09:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -143,7 +140,6 @@
                                     <td>Rafael Mendes</td>
                                     <td>23/10/2026</td>
                                     <td>10:00–11:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -151,7 +147,6 @@
                                     <td>Camila Rocha</td>
                                     <td>24/10/2026</td>
                                     <td>14:00–15:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -159,7 +154,6 @@
                                     <td>Lucas Almeida</td>
                                     <td>24/10/2026</td>
                                     <td>16:00–17:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -190,6 +184,7 @@
                             <p class="subtitulo">LISTA DE ESPAÇOS</p>
                             <h2>Salas cadastradas</h2>
                         </div>
+                        <a href="#salas" class="botao">+ Cadastrar sala</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -200,7 +195,6 @@
                                     <th>TIPO</th>
                                     <th>CAPACIDADE</th>
                                     <th>RECURSOS</th>
-                                    <th>STATUS</th>
                                 </tr>
                             </thead>
 
@@ -210,7 +204,6 @@
                                     <td>Sala comum</td>
                                     <td>35 pessoas</td>
                                     <td>Projetor e quadro</td>
-                                    <td><span class="status">Ativa</span></td>
                                 </tr>
 
                                 <tr>
@@ -218,7 +211,6 @@
                                     <td>Laboratório</td>
                                     <td>28 pessoas</td>
                                     <td>Computadores</td>
-                                    <td><span class="status">Ativa</span></td>
                                 </tr>
 
                                 <tr>
@@ -226,7 +218,6 @@
                                     <td>Sala comum</td>
                                     <td>40 pessoas</td>
                                     <td>Quadro e projetor</td>
-                                    <td><span class="status">Ativa</span></td>
                                 </tr>
 
                                 <tr>
@@ -234,7 +225,6 @@
                                     <td>Auditório</td>
                                     <td>120 pessoas</td>
                                     <td>Som e microfone</td>
-                                    <td><span class="status">Ativa</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -264,6 +254,7 @@
                             <p class="subtitulo">CONTAS CADASTRADAS</p>
                             <h2>Professores</h2>
                         </div>
+                        <a href="#professores" class="botao">+ Cadastrar professor</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -292,7 +283,7 @@
                                 <tr>
                                     <td>Camila Rocha</td>
                                     <td>camila@cefet.br</td>
-                                    <td><span class="status">Ativo</span></td>
+                                    <td><span class="status desativado">Desativado</span></td>
                                 </tr>
 
                                 <tr>
@@ -307,12 +298,84 @@
                 </section>
             </section>
 
+            <!-- Recursos -->
+            <section id="recursos" class="secao-lista">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">GERENCIAMENTO / 004</p>
+                        <h1>Recursos<span>.</span></h1>
+
+                        <p class="descricao">
+                            Consulte os recursos disponíveis para utilização nas salas.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">ITENS CADASTRADOS</p>
+                            <h2>Recursos</h2>
+                        </div>
+                        <a href="#recursos" class="botao">+ Cadastrar recurso</a>
+                    </div>
+
+                    <div class="tabela-responsiva">
+                        <table class="tabela-recursos">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NOME DO RECURSO</th>
+                                    <th>QUANTIDADE DE SALAS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><span class="id-recurso">001</span></td>
+                                    <td>Ar-condicionado</td>
+                                    <td>06</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="id-recurso">002</span></td>
+                                    <td>Quadro branco</td>
+                                    <td>08</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="id-recurso">003</span></td>
+                                    <td>Projetor</td>
+                                    <td>05</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="id-recurso">004</span></td>
+                                    <td>Computador</td>
+                                    <td>02</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="id-recurso">005</span></td>
+                                    <td>Caixa de som</td>
+                                    <td>03</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="id-recurso">006</span></td>
+                                    <td>Microfone</td>
+                                    <td>01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
             <!-- Reservas -->
             <section id="reservas" class="secao-lista">
 
                 <div class="cabecalho-pagina">
                     <div>
-                        <p class="subtitulo">GERENCIAMENTO / 004</p>
+                        <p class="subtitulo">GERENCIAMENTO / 005</p>
                         <h1>Reservas<span>.</span></h1>
 
                         <p class="descricao">
@@ -338,7 +401,6 @@
                                     <th>PROFESSOR</th>
                                     <th>DATA</th>
                                     <th>HORÁRIO</th>
-                                    <th>STATUS</th>
                                 </tr>
                             </thead>
 
@@ -348,7 +410,6 @@
                                     <td>Mariana Costa</td>
                                     <td>23/10/2026</td>
                                     <td>08:00–09:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -356,7 +417,6 @@
                                     <td>Rafael Mendes</td>
                                     <td>23/10/2026</td>
                                     <td>10:00–11:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -364,7 +424,6 @@
                                     <td>Camila Rocha</td>
                                     <td>24/10/2026</td>
                                     <td>14:00–15:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
 
                                 <tr>
@@ -372,7 +431,6 @@
                                     <td>Lucas Almeida</td>
                                     <td>24/10/2026</td>
                                     <td>16:00–17:40</td>
-                                    <td><span class="status">Confirmada</span></td>
                                 </tr>
                             </tbody>
                         </table>

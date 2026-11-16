@@ -9,7 +9,7 @@
 <body>
   <header class="cabecalho">
     <div class="nome-projeto">Ensalum</div>
-    <div class="pagina-atual">· Menu Principal</div>
+    <div class="pagina-atual">· Busca de salas</div>
 
     <div class="perfil-professor" aria-label="Perfil do professor">
       <div class="foto-professor" aria-hidden="true">WGS</div>
@@ -17,34 +17,17 @@
     </div>
   </header>
 
-  <aside class="sidebar" aria-label="Menu lateral">
-    <a class="link-sidebar menu-ativado" href="#" aria-label="Abrir menu" title="Menu">
-      <span class="sidebar-icon" aria-hidden="true">☰</span>
-      <span class="sidebar-label">Menu</span>
-    </a>
-    <a class="link-sidebar" href="../menu/index.html" aria-label="Menu principal" title="Menu principal">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V5l10-2v17M10 8h1m3-1h1m-5 5h1m3-1h1m-4 9v-5h3v5"/></svg>
-      <span class="sidebar-label">Salas</span>
-    </a>
-    <a class="link-sidebar ativado" href="#" aria-label="Busca de salas" title="Busca de salas">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <span class="sidebar-label">Busca de salas</span>
-    </a>
-    <a class="link-sidebar" href="../agenda/agenda.html" aria-label="Agenda" title="Agenda">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M8 3v4m8-4v4M4 9h16M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>
-      <span class="sidebar-label">Minha Agenda</span>
-    </a>
-    <div class="sidebar-bottom">
-      <a class="link-sidebar" href="#" aria-label="Ajuda" title="Ajuda">
-        <span class="sidebar-icon" aria-hidden="true">?</span>
-        <span class="sidebar-label">Ajuda</span>
-      </a>
-      <a class="link-sidebar" href="#" aria-label="Perfil" title="Perfil">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.5-3.5 2.8-5.5 6.5-5.5s6 2 6.5 5.5"/></svg>
-        <span class="sidebar-label">Perfil</span>
-      </a>
-    </div>
-  </aside>
+<aside class="sidebar" aria-label="Menu lateral">
+  <a class="link-sidebar menu-ativado" href="../menu/index.html" aria-label="Menu principal" title="Menu principal"><span class="sidebar-icon" aria-hidden="true">☰</span><span class="sidebar-label">Menu</span></a>
+  <a class="link-sidebar" href="../menu/index.html" aria-label="Salas" title="Salas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V5l10-2v17M10 8h1m3-1h1m-5 5h1m3-1h1m-4 9v-5h3v5"/></svg><span class="sidebar-label">Salas</span></a>
+  <a class="link-sidebar ativado" href="../busca/busca.html" aria-label="Busca de salas" title="Busca de salas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sidebar-label">Busca de salas</span></a>
+  <a class="link-sidebar" href="../agenda/agenda.html" aria-label="Minha Agenda" title="Minha Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M8 3v4m8-4v4M4 9h16M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span class="sidebar-label">Minha Agenda</span></a>
+  <a class="link-sidebar" href="../reserva/reserva.html" aria-label="Nova reserva" title="Nova reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4m8-4v4M4 9h16M8 13h3m2 0h3"/></svg><span class="sidebar-label">Nova reserva</span></a>
+  <div class="sidebar-bottom">
+    <a class="link-sidebar" href="#" aria-label="Ajuda" title="Ajuda"><span class="sidebar-icon" aria-hidden="true">?</span><span class="sidebar-label">Ajuda</span></a>
+    <a class="link-sidebar" href="#" aria-label="Perfil" title="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.5-3.5 2.8-5.5 6.5-5.5s6 2 6.5 5.5"/></svg><span class="sidebar-label">Perfil</span></a>
+  </div>
+</aside>
 
   <main class="main-content">
     <section class="busca-titulo">
@@ -146,7 +129,7 @@
         <span class="contagem-salas">6 salas encontradas · 4 disponíveis · 2 não disponíveis</span>
       </div>
       <div class="resultados-sub">
-        <p class="resumo-busca">20 out. 2026 · 08:00–10:00 · A partir de 30 pessoas</p>
+        <p class="resumo-busca">20 out. 2026 · 08:00–09:00 · A partir de 30 pessoas</p>
       </div>
 
       <div class="room-grid">
@@ -158,8 +141,8 @@
           <h3>Sala 101</h3>
           <p class="capacity">Até 40 pessoas</p>
           <p class="resources">Projetor · Quadro branco · Ar-condicionado</p>
-          <p class="periodo">Livre no período · 08:00–10:00</p>
-          <a class="botao-reserva" href="#">Reservar sala <span aria-hidden="true">→</span></a>
+          <p class="periodo">Livre no período · 08:00–09:00</p>
+          <a class="botao-reserva" href="../reserva/reserva.html">Reservar sala <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="room-card">
@@ -170,7 +153,7 @@
           <h3>Sala 102</h3>
           <p class="capacity">Até 30 pessoas</p>
           <p class="resources">TV · Quadro branco · Ar-condicionado</p>
-          <p class="periodo">Indisponível no período · 08:00–10:00</p>
+          <p class="periodo">Indisponível no período · 08:00–09:00</p>
           <span class="botao-reserva indisponivel" aria-disabled="true">Reserva indisponível <span aria-hidden="true">—</span></span>
         </article>
 
@@ -182,8 +165,8 @@
           <h3>Sala 203</h3>
           <p class="capacity">Até 60 pessoas</p>
           <p class="resources">Projetor · Sistema de som · Quadro branco</p>
-          <p class="periodo">Livre no período · 08:00–10:00</p>
-          <a class="botao-reserva" href="#">Reservar sala <span aria-hidden="true">→</span></a>
+          <p class="periodo">Livre no período · 08:00–09:00</p>
+          <a class="botao-reserva" href="../reserva/reserva.html">Reservar sala <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="room-card">
@@ -194,8 +177,8 @@
           <h3>Sala 204</h3>
           <p class="capacity">Até 45 pessoas</p>
           <p class="resources">Projetor · Quadro branco · Ar-condicionado</p>
-          <p class="periodo">Livre no período · 08:00–10:00</p>
-          <a class="botao-reserva" href="#">Reservar sala <span aria-hidden="true">→</span></a>
+          <p class="periodo">Livre no período · 08:00–09:00</p>
+          <a class="botao-reserva" href="../reserva/reserva.html">Reservar sala <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="room-card">
@@ -206,7 +189,7 @@
           <h3>Sala 301</h3>
           <p class="capacity">Até 80 pessoas</p>
           <p class="resources">Projetor · Microfone · Ar-condicionado</p>
-          <p class="periodo">Indisponível no período · 08:00–10:00</p>
+          <p class="periodo">Indisponível no período · 08:00–09:00</p>
           <span class="botao-reserva indisponivel" aria-disabled="true">Reserva indisponível <span aria-hidden="true">—</span></span>
         </article>
 
@@ -218,8 +201,8 @@
           <h3>Sala 302</h3>
           <p class="capacity">Até 35 pessoas</p>
           <p class="resources">TV · Quadro branco · Ar-condicionado</p>
-          <p class="periodo">Livre no período · 08:00–10:00</p>
-          <a class="botao-reserva" href="#">Reservar sala <span aria-hidden="true">→</span></a>
+          <p class="periodo">Livre no período · 08:00–09:00</p>
+          <a class="botao-reserva" href="../reserva/reserva.html">Reservar sala <span aria-hidden="true">→</span></a>
         </article>
       </div>
 

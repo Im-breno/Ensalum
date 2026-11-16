@@ -45,25 +45,25 @@
     // Dados de exemplo (simulando reservas passadas, atuais e futuras usando um offset de semanas)
     const bookingSeedByWeekOffset = {
         0: [ // Semana atual (offset 0)
-            { day: 0, time: "08:00", room: "Sala X", location: "Predio X - Xo andar" },
-            { day: 1, time: "08:00", room: "Sala X", location: "Predio X - Xo andar" },
-            { day: 3, time: "08:00", room: "Sala 201", location: "Bloco A - 2o andar" },
-            { day: 5, time: "08:00", room: "Sala 105", location: "Bloco A - 1o andar" },
-            { day: 1, time: "10:00", room: "Lab. 02", location: "Bloco B - Terreo" },
-            { day: 2, time: "10:00", room: "Sala 104", location: "Bloco A - 1o andar" },
-            { day: 4, time: "10:00", room: "Sala 104", location: "Bloco A - 1o andar" },
-            { day: 5, time: "10:00", room: "Sala 105", location: "Bloco A - 1o andar" }
+            { day: 0, time: "08:00", room: "Sala X"},
+            { day: 1, time: "08:00", room: "Sala X"},
+            { day: 3, time: "08:00", room: "Sala 201"},
+            { day: 5, time: "08:00", room: "Sala 105"},
+            { day: 1, time: "10:00", room: "Lab. 02"},
+            { day: 2, time: "10:00", room: "Sala 104"},
+            { day: 4, time: "10:00", room: "Sala 104"},
+            { day: 5, time: "10:00", room: "Sala 105"}
         ],
         1: [ // Próxima semana (offset 1)
-            { day: 0, time: "09:00", room: "Sala 203", location: "Bloco A - 2o andar" },
-            { day: 2, time: "11:00", room: "Lab. 03", location: "Bloco B - Terreo" },
-            { day: 4, time: "14:00", room: "Sala 110", location: "Bloco A - 1o andar" },
-            { day: 6, time: "10:00", room: "Auditorio", location: "Bloco C - 1o andar" }
+            { day: 0, time: "09:00", room: "Sala 203"},
+            { day: 2, time: "11:00", room: "Lab. 03"},
+            { day: 4, time: "14:00", room: "Sala 110"},
+            { day: 6, time: "10:00", room: "Auditorio"}
         ],
         "-1": [ // Semana anterior (offset -1)
-            { day: 1, time: "08:00", room: "Sala 106", location: "Bloco A - 1o andar" },
-            { day: 3, time: "13:00", room: "Sala 202", location: "Bloco A - 2o andar" },
-            { day: 4, time: "15:00", room: "Lab. 01", location: "Bloco B - Terreo" }
+            { day: 1, time: "08:00", room: "Sala 106"},
+            { day: 3, time: "13:00", room: "Sala 202"},
+            { day: 4, time: "15:00", room: "Lab. 01"}
         ]
     };
 
@@ -177,7 +177,7 @@
                     cell.className = "calendar-cell has-booking";
                     cell.innerHTML =
                         "<div class=\"booking-title\"><i></i>" + booking.room + "</div>" +
-                        "<div class=\"booking-location\">" + booking.location + "</div>" +
+                        "<div class=\"booking-location\"></div>" +
                         "<small class=\"booking-status\">CONFIRMADA</small>";
                 } else {
                     cell.className = "calendar-cell";
