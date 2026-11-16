@@ -5,6 +5,7 @@ import com.ensalum.database.model.SalaEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
@@ -32,5 +33,8 @@ public class ReservaDto {
 
     @NotNull
     private LocalTime horarioFinal;
+
+    @NotBlank
+    private String descricao;
 
 }

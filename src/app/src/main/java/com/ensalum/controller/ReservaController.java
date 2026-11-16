@@ -22,7 +22,7 @@ public class ReservaController {
 
     @GetMapping//ta dando erro
     @ResponseStatus(HttpStatus.OK)
-    public List<ReservaEntity> listarReservas() {
+    public List<ReservaDto> listarReservas() throws NotFoundException {
         return reservaService.listarReservas();
     }
 

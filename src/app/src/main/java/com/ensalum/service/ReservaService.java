@@ -27,8 +27,28 @@ public class ReservaService {
     private final IProfessorRepository professorRepository;
     private final ISalaRepository salaRepository;
 
-    public List<ReservaEntity> listarReservas() {
-        return reservaRepository.findAll();
+    public List<ReservaDto> listarReservas() throws NotFoundException {
+        List<ReservaEntity> reservasEntity = reservaRepository.findAll();
+
+        if (reservasEntity == null) {
+            throw new NotFoundException("Não há reservas no banco");
+        }
+
+        List<ReservaDto> reservasDto = new ArrayList<ReservaDto>();
+
+        for (ReservaEntity reserva : reservasEntity) {
+            reservasDto.add(ReservaDto.builder()
+                    .professorId(reserva.getProfessor().getId())
+                    .horarioFinal(reserva.getHorarioFinal())
+                    .horarioInicial(reserva.getHorarioInicial())
+                    .salaId(reserva.getSala().getId())
+                    .descricao(reserva.getDescricao())
+                            .data(reserva.getData())
+                    .build());
+        }
+
+        return reservasDto;
+
     }
 
     public void criarReserva(ReservaDto ReservaDto) throws BadRequestException {
@@ -45,6 +65,7 @@ public class ReservaService {
                 .data(ReservaDto.getData())
                 .horarioInicial(ReservaDto.getHorarioInicial())
                 .horarioFinal(ReservaDto.getHorarioFinal())
+                .descricao(ReservaDto.getDescricao())
                 .build();
 
         Set<ReservaEntity> reservas = reserva.getProfessor().getReservas();
@@ -76,6 +97,8 @@ public class ReservaService {
                     .horarioFinal(reserva.getHorarioFinal())
                     .horarioInicial(reserva.getHorarioInicial())
                     .salaId(reserva.getSala().getId())
+                            .data(reserva.getData())
+                    .descricao(reserva.getDescricao())
                     .build());
         }
 
