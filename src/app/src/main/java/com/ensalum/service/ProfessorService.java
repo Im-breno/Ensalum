@@ -40,7 +40,7 @@ public class ProfessorService {
         professor = ProfessorEntity.builder()
                 .email(professorDto.getEmail())
                 .nome(professorDto.getNome())
-                .senha(passwordEncoder.encode(professorDto.getSenha())) // TODO Fazer Hash depois
+                .senha(passwordEncoder.encode(professorDto.getSenha()))
                 .reservas(null)
                 .isAtivo(true)
                 .build();
