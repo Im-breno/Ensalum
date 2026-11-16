@@ -32,8 +32,19 @@ public class SegurancaConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/professor").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/login").permitAll()                 //LOGIN
+                        .requestMatchers(HttpMethod.POST, "/professor").hasRole("ADMIN")        //PROFESSOR
+                        .requestMatchers(HttpMethod.GET, "/salas").permitAll()                  //SALAS
+                        .requestMatchers(HttpMethod.POST, "/salas/criar").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/salas/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/salas/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/recursos").permitAll()               //RECURSOS
+                        .requestMatchers(HttpMethod.POST, "/recursos/criar").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/recursos/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/recursos/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/admin").hasRole("ADMIN")
+
+
                         .anyRequest().authenticated())
                 .addFilterBefore(filtroToken, UsernamePasswordAuthenticationFilter.class)
                 .build();

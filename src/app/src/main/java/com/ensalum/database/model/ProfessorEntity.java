@@ -35,12 +35,15 @@ public class ProfessorEntity implements UserDetails { //extends UsuarioModel
     @Column(nullable = false)
     private boolean isAtivo = true;
 
+    @Column(nullable = false)
+    private FuncaoEnum funcao;
+
     @OneToMany(mappedBy = "professor")
     private Set<ReservaEntity> reservas;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_PROFESSOR"));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + funcao));
     }
 
     @Override

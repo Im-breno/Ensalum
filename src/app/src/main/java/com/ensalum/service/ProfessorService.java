@@ -1,6 +1,7 @@
 package com.ensalum.service;
 
 
+import com.ensalum.database.model.FuncaoEnum;
 import com.ensalum.database.model.ProfessorEntity;
 import com.ensalum.database.model.ReservaEntity;
 import com.ensalum.database.repository.IProfessorRepository;
@@ -43,6 +44,7 @@ public class ProfessorService {
                 .senha(passwordEncoder.encode(professorDto.getSenha()))
                 .reservas(null)
                 .isAtivo(true)
+                .funcao(FuncaoEnum.PROFESSOR)
                 .build();
         professorRepository.save(professor);
     }
