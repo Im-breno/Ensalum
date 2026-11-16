@@ -29,7 +29,7 @@ public class SalaController {
         return salaService.listarSalas();
     }
 
-    @PostMapping
+    @PostMapping("/criar")
     @ResponseStatus(HttpStatus.CREATED)
     public void criarSala(@RequestBody @Valid SalaDto salaDto) throws BadRequestException, NotFoundException {
         salaService.criarSala(salaDto);
