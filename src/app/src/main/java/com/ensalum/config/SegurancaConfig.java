@@ -33,7 +33,8 @@ public class SegurancaConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/login").permitAll()                 //LOGIN
-                        .requestMatchers(HttpMethod.POST, "/professor").hasRole("ADMIN")        //PROFESSOR
+                        .requestMatchers(HttpMethod.POST, "/professor").permitAll()             //PROFESSOR
+                        .requestMatchers(HttpMethod.POST, "/professor/criar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/salas").permitAll()                  //SALAS
                         .requestMatchers(HttpMethod.POST, "/salas/criar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/salas/{id}").hasRole("ADMIN")
@@ -43,8 +44,6 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.PUT, "/recursos/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/recursos/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/admin").hasRole("ADMIN")
-
-
                         .anyRequest().authenticated())
                 .addFilterBefore(filtroToken, UsernamePasswordAuthenticationFilter.class)
                 .build();

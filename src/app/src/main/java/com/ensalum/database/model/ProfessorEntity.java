@@ -35,6 +35,7 @@ public class ProfessorEntity implements UserDetails { //extends UsuarioModel
     @Column(nullable = false)
     private boolean isAtivo = true;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private FuncaoEnum funcao;
 
