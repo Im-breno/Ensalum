@@ -20,9 +20,3 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
-api:
-  security:
-    token:
-      secret: ${JWT_SECRET:123}
-      expiracao-horas: 2

@@ -1,7 +1,6 @@
 package com.ensalum.service;
 
 
-import com.ensalum.database.model.FuncaoEnum;
 import com.ensalum.database.model.ProfessorEntity;
 import com.ensalum.database.model.ReservaEntity;
 import com.ensalum.database.repository.IProfessorRepository;
@@ -10,7 +9,6 @@ import com.ensalum.exception.BadRequestException;
 import com.ensalum.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.weaver.ast.Not;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
@@ -23,7 +21,6 @@ import java.util.Set;
 public class ProfessorService {
 
     private final IProfessorRepository professorRepository;
-    private final PasswordEncoder passwordEncoder;
 
     public List<ProfessorEntity> findAll() {
         return professorRepository.findAll();
@@ -41,10 +38,9 @@ public class ProfessorService {
         professor = ProfessorEntity.builder()
                 .email(professorDto.getEmail())
                 .nome(professorDto.getNome())
-                .senha(passwordEncoder.encode(professorDto.getSenha()))
+                .senha(professorDto.getSenha()) // TODO Fazer Hash depois
                 .reservas(null)
                 .isAtivo(true)
-                .funcao(FuncaoEnum.PROFESSOR)
                 .build();
         professorRepository.save(professor);
     }

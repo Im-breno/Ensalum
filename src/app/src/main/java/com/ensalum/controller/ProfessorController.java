@@ -21,7 +21,7 @@ import java.util.List;
 public class ProfessorController {
     private final ProfessorService professorService;
 
-    @PostMapping()
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProfessorDto criarProfessor (@RequestBody @Valid ProfessorDto professorDto) throws BadRequestException {
         professorService.criarProfessor(professorDto);
