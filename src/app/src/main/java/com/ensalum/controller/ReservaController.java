@@ -12,6 +12,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,7 +29,12 @@ public class ReservaController {
 
     @GetMapping("/minhas")
     @ResponseStatus(HttpStatus.OK)
-    public List<ReservaDto> listarMinhasReservas(Authentication autenticacao) throws NotFoundException {
+    public List<ReservaDto> listarMinhasReservas(Authentication autenticacao,
+            @RequestParam(required = false) LocalDate inicio,
+            @RequestParam(required = false) LocalDate fim) throws NotFoundException {
+        if (inicio != null || fim != null) {
+            return reservaService.listarReservasProfessor(autenticacao.getName(), inicio, fim);
+        }
         return reservaService.listarReservasProfessor(autenticacao.getName());
     }
 

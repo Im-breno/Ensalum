@@ -54,6 +54,35 @@ public class ReservaService {
         return reservaRepository.findByProfessor(professor).stream().map(this::converter).toList();
     }
 
+
+    /** Retorna reservas pontuais e ocorrências semanais dentro do intervalo solicitado. */
+    @Transactional(readOnly = true)
+    public List<ReservaDto> listarReservasProfessor(String email, LocalDate inicio, LocalDate fim) throws NotFoundException {
+        if (inicio == null || fim == null || fim.isBefore(inicio) || fim.isAfter(inicio.plusDays(90))) {
+            throw new IllegalArgumentException("Intervalo de datas inválido");
+        }
+        ProfessorEntity professor = professorRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("Professor não encontrado"));
+        List<ReservaDto> resultado = new java.util.ArrayList<>();
+        reservaRepository.findByProfessor(professor).stream()
+                .filter(r -> !r.getData().isBefore(inicio) && !r.getData().isAfter(fim))
+                .map(this::converter).forEach(resultado::add);
+        List<ReservaSemanalEntity> recorrentes = reservaSemanalRepository.findByProfessor(professor);
+        for (LocalDate data = inicio; !data.isAfter(fim); data = data.plusDays(1)) {
+            int ordinal = data.getDayOfWeek().getValue() - 1;
+            for (ReservaSemanalEntity r : recorrentes) {
+                if (r.getDia().ordinal() == ordinal) {
+                    resultado.add(ReservaDto.builder().id(-r.getId()).salaId(r.getSala().getId())
+                            .salaNome(r.getSala().getNome()).professorId(professor.getId())
+                            .professorNome(professor.getNome()).data(data).horarioInicial(r.getHorarioInicial())
+                            .horarioFinal(r.getHorarioFinal()).descricao(r.getDescricao()).build());
+                }
+            }
+        }
+        return resultado.stream().sorted(java.util.Comparator.comparing(ReservaDto::getData)
+                .thenComparing(ReservaDto::getHorarioInicial)).toList();
+    }
+
     /** Lista as reservas pontuais e recorrentes do professor que acontecem hoje. */
     @Transactional(readOnly = true)
     public List<ReservaDto> listarReservasProfessorHoje(String email) throws NotFoundException {
@@ -111,6 +140,13 @@ public class ReservaService {
         }
         if (reservaRepository.existeConflitoNaSala(sala.getId(), dto.getData(), inicio, fim)) {
             throw new BadRequestException("A sala já possui uma reserva nesse intervalo de horário");
+        }
+        com.ensalum.database.model.DiaDaSemanaEnum diaReserva = com.ensalum.database.model.DiaDaSemanaEnum.values()[dto.getData().getDayOfWeek().getValue() - 1];
+        if (reservaSemanalRepository.existeConflitoNaSala(diaReserva, sala.getId(), inicio, fim)) {
+            throw new BadRequestException("A sala possui uma reserva semanal nesse dia e horário");
+        }
+        if (reservaSemanalRepository.existeConflitoDoProfessor(diaReserva, professor.getId(), inicio, fim)) {
+            throw new BadRequestException("Você já possui uma reserva semanal nesse dia e horário");
         }
 
         ReservaEntity reserva = ReservaEntity.builder()

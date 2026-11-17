@@ -25,12 +25,12 @@
 
     prevWeekButton.addEventListener("click", function () {
         deslocamentoSemana -= 1;
-        renderizarSemana();
+        carregarReservas();
     });
 
     nextWeekButton.addEventListener("click", function () {
         deslocamentoSemana += 1;
-        renderizarSemana();
+        carregarReservas();
     });
 
     carregarReservas();
@@ -38,7 +38,9 @@
     async function carregarReservas() {
         calendarGrid.innerHTML = '<div class="calendar-message">Carregando suas reservas...</div>';
         try {
-            const resposta = await api("/reservas/minhas");
+            const inicioSemana = getWeekStart(addDays(hoje, deslocamentoSemana * 7));
+            const fimSemana = addDays(inicioSemana, 6);
+            const resposta = await api("/reservas/minhas?inicio=" + formatDateKey(inicioSemana) + "&fim=" + formatDateKey(fimSemana));
             if (!resposta.ok) {
                 const erro = await resposta.json().catch(() => null);
                 throw new Error(erro?.message || "Não foi possível carregar suas reservas.");
@@ -155,11 +157,17 @@
                             botaoExcluir.textContent = "×";
                             botaoExcluir.title = "Excluir minha reserva";
                             botaoExcluir.setAttribute("aria-label", "Excluir reserva");
-                            botaoExcluir.addEventListener("click", function (evento) {
-                                evento.preventDefault();
-                                evento.stopPropagation();
-                                excluirReserva(reserva, botaoExcluir);
-                            });
+                            if (reserva.id < 0) {
+                                botaoExcluir.disabled = true;
+                                botaoExcluir.title = "Reserva semanal definida pela administração";
+                                botaoExcluir.setAttribute("aria-label", "Reserva semanal não pode ser excluída por aqui");
+                            } else {
+                                botaoExcluir.addEventListener("click", function (evento) {
+                                    evento.preventDefault();
+                                    evento.stopPropagation();
+                                    excluirReserva(reserva, botaoExcluir);
+                                });
+                            }
 
                             cabecalhoCartao.append(titulo, botaoExcluir);
                             const horarioReserva = document.createElement("div");

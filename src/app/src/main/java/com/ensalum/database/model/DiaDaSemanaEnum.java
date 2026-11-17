@@ -5,5 +5,7 @@ public enum DiaDaSemanaEnum {
     TERCA,
     QUARTA,
     QUINTA,
-    SEXTA
+    SEXTA,
+    SABADO,
+    DOMINGO
 }

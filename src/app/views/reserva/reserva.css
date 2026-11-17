@@ -1,4 +1,5 @@
-
+/* Estilos exclusivos do conteúdo da página de reserva.
+   Cabeçalho, perfil e menu lateral reutilizam menu/menu.css. */
 .reserva-main {
   padding: 24px 24px 30px 23px;
   min-height: calc(100vh - 60px);
