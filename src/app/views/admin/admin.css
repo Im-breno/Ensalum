@@ -1,5 +1,3 @@
-/* Estilo da página administrativa do Ensalum */
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -22,7 +20,6 @@ a {
     min-height: 100vh;
 }
 
-/* Menu lateral */
 .menu {
     position: fixed;
     top: 0;
@@ -121,7 +118,6 @@ a {
     padding: 14px 5px;
 }
 
-/* Parte principal */
 .conteudo {
     flex: 1;
     min-width: 0;
@@ -196,7 +192,6 @@ h1 span {
     background-color: #222222;
 }
 
-/* Cartões com os números */
 .cartoes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -320,7 +315,6 @@ tbody tr:hover {
     background-color: #a66a6a;
 }
 
-/* Rodapé */
 .rodape {
     border-top: 1px solid #c2c2c2;
     color: #818181;
@@ -329,7 +323,6 @@ tbody tr:hover {
     padding: 15px 34px;
 }
 
-/* Ajustes para telas menores */
 @media (max-width: 1000px) {
     .cartoes {
         grid-template-columns: repeat(2, 1fr);
@@ -408,7 +401,6 @@ tbody tr:hover {
     }
 }
 
-/* Tabela de recursos */
 .id-recurso {
     display: inline-flex;
     align-items: center;
@@ -424,4 +416,39 @@ tbody tr:hover {
 
 tbody tr:hover .id-recurso {
     background-color: #c8c8c8;
+}
+
+
+.coluna-acao,
+.celula-acao {
+    text-align: right;
+}
+
+.botao-editar {
+    display: inline-block;
+    background-color: #353535;
+    color: #ffffff;
+    padding: 8px 11px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.botao-editar:hover {
+    background-color: #222222;
+}
+
+.botao-acao {
+    display: inline-block;
+    background-color: #353535;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 8px 11px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.botao-acao:hover {
+    background-color: #222222;
 }

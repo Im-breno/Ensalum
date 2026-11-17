@@ -15,7 +15,6 @@
 
     <div class="container">
 
-        <!-- Menu lateral -->
         <aside class="menu">
 
             <div class="logo">
@@ -50,7 +49,6 @@
 
         </aside>
 
-        <!-- Conteúdo principal -->
         <main class="conteudo">
 
             <header class="topo">
@@ -58,7 +56,6 @@
                 <span>SISTEMA DE SALAS</span>
             </header>
 
-            <!-- Visão geral -->
             <section id="inicio">
 
                 <div class="cabecalho-pagina">
@@ -74,7 +71,6 @@
 
                 </div>
 
-                <!-- Informações principais -->
                 <div class="cartoes">
 
                     <article class="cartao">
@@ -103,7 +99,6 @@
 
                 </div>
 
-                <!-- Reservas recentes -->
                 <section class="painel">
 
                     <div class="titulo-painel">
@@ -163,7 +158,6 @@
 
             </section>
 
-            <!-- Salas -->
             <section id="salas" class="secao-lista">
 
                 <div class="cabecalho-pagina">
@@ -184,7 +178,7 @@
                             <p class="subtitulo">LISTA DE ESPAÇOS</p>
                             <h2>Salas cadastradas</h2>
                         </div>
-                        <a href="#salas" class="botao">+ Cadastrar sala</a>
+                        <a href="../cadastro_sala/cadastro_sala.html" class="botao">+ Cadastrar sala</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -195,6 +189,7 @@
                                     <th>TIPO</th>
                                     <th>CAPACIDADE</th>
                                     <th>RECURSOS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
                                 </tr>
                             </thead>
 
@@ -204,6 +199,7 @@
                                     <td>Sala comum</td>
                                     <td>35 pessoas</td>
                                     <td>Projetor e quadro</td>
+                                    <td class="celula-acao"><a href="../editar_sala/editar_sala.html" class="botao-editar">Editar sala</a></td>
                                 </tr>
 
                                 <tr>
@@ -211,6 +207,7 @@
                                     <td>Laboratório</td>
                                     <td>28 pessoas</td>
                                     <td>Computadores</td>
+                                    <td class="celula-acao"><a href="../editar_sala/editar_sala.html" class="botao-editar">Editar sala</a></td>
                                 </tr>
 
                                 <tr>
@@ -218,6 +215,7 @@
                                     <td>Sala comum</td>
                                     <td>40 pessoas</td>
                                     <td>Quadro e projetor</td>
+                                    <td class="celula-acao"><a href="../editar_sala/editar_sala.html" class="botao-editar">Editar sala</a></td>
                                 </tr>
 
                                 <tr>
@@ -225,6 +223,7 @@
                                     <td>Auditório</td>
                                     <td>120 pessoas</td>
                                     <td>Som e microfone</td>
+                                    <td class="celula-acao"><a href="../editar_sala/editar_sala.html" class="botao-editar">Editar sala</a></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -233,7 +232,6 @@
                 </section>
             </section>
 
-            <!-- Professores -->
             <section id="professores" class="secao-lista">
 
                 <div class="cabecalho-pagina">
@@ -254,7 +252,7 @@
                             <p class="subtitulo">CONTAS CADASTRADAS</p>
                             <h2>Professores</h2>
                         </div>
-                        <a href="#professores" class="botao">+ Cadastrar professor</a>
+                        <a href="../cadastro_professores/cadastro_professores.html" class="botao">+ Cadastrar professor</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -264,6 +262,7 @@
                                     <th>NOME</th>
                                     <th>E-MAIL</th>
                                     <th>STATUS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
                                 </tr>
                             </thead>
 
@@ -272,24 +271,28 @@
                                     <td>Mariana Costa</td>
                                     <td>mariana@cefet.br</td>
                                     <td><span class="status">Ativo</span></td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Desativar</button></td>
                                 </tr>
 
                                 <tr>
                                     <td>Rafael Mendes</td>
                                     <td>rafael@cefet.br</td>
                                     <td><span class="status">Ativo</span></td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Desativar</button></td>
                                 </tr>
 
                                 <tr>
                                     <td>Camila Rocha</td>
                                     <td>camila@cefet.br</td>
                                     <td><span class="status desativado">Desativado</span></td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Ativar</button></td>
                                 </tr>
 
                                 <tr>
                                     <td>Lucas Almeida</td>
                                     <td>lucas@cefet.br</td>
                                     <td><span class="status">Ativo</span></td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Desativar</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -298,7 +301,6 @@
                 </section>
             </section>
 
-            <!-- Recursos -->
             <section id="recursos" class="secao-lista">
 
                 <div class="cabecalho-pagina">
@@ -319,7 +321,7 @@
                             <p class="subtitulo">ITENS CADASTRADOS</p>
                             <h2>Recursos</h2>
                         </div>
-                        <a href="#recursos" class="botao">+ Cadastrar recurso</a>
+                        <a href="../cadastro_recursos/cadastro_recursos.html" class="botao">+ Cadastrar recurso</a>
                     </div>
 
                     <div class="tabela-responsiva">
@@ -329,6 +331,7 @@
                                     <th>ID</th>
                                     <th>NOME DO RECURSO</th>
                                     <th>QUANTIDADE DE SALAS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
                                 </tr>
                             </thead>
 
@@ -337,31 +340,37 @@
                                     <td><span class="id-recurso">001</span></td>
                                     <td>Ar-condicionado</td>
                                     <td>06</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                                 <tr>
                                     <td><span class="id-recurso">002</span></td>
                                     <td>Quadro branco</td>
                                     <td>08</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                                 <tr>
                                     <td><span class="id-recurso">003</span></td>
                                     <td>Projetor</td>
                                     <td>05</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                                 <tr>
                                     <td><span class="id-recurso">004</span></td>
                                     <td>Computador</td>
                                     <td>02</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                                 <tr>
                                     <td><span class="id-recurso">005</span></td>
                                     <td>Caixa de som</td>
                                     <td>03</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                                 <tr>
                                     <td><span class="id-recurso">006</span></td>
                                     <td>Microfone</td>
                                     <td>01</td>
+                                    <td class="celula-acao"><button type="button" class="botao-acao">Apagar</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -370,7 +379,6 @@
                 </section>
             </section>
 
-            <!-- Reservas -->
             <section id="reservas" class="secao-lista">
 
                 <div class="cabecalho-pagina">
