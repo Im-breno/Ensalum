@@ -513,3 +513,47 @@ a { color: inherit; text-decoration: none; }
   .calendar-summary { font-size: 9px; }
   .week-navigation strong { font-size: 10px; }
 }
+
+/* Cartões de reserva preenchidos com os dados retornados pela API. */
+.booking-card { width: 100%; min-width: 0; }
+.booking-description { margin-top: 3px; color: #666; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+.booking-continuation { display: block; width: 100%; padding: 4px; border-left: 2px solid #777; color: #666; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+.calendar-message { grid-column: 1 / -1; padding: 24px; color: #666; text-align: center; font-size: 11px; }
+.calendar-error { color: #8b3030; }
+
+
+/* Cabeçalho do cartão e ação para excluir a própria reserva. */
+.booking-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+}
+
+.booking-delete {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  margin: -4px -3px 0 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #555;
+  font: inherit;
+  font-size: 16px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.booking-delete:hover {
+  border-color: #777;
+  background: #bdbdbd;
+  color: #222;
+}
+
+.booking-delete:disabled {
+  opacity: .5;
+  cursor: wait;
+}
