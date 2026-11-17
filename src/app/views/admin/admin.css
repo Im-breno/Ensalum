@@ -194,7 +194,7 @@ h1 span {
 
 .cartoes {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 13px;
     margin-bottom: 18px;
 }
@@ -452,3 +452,48 @@ tbody tr:hover .id-recurso {
 .botao-acao:hover {
     background-color: #222222;
 }
+
+.botao-excluir {
+    display: inline-block;
+    background-color: #a83232;
+    color: #ffffff;
+    border: 1px solid #a83232;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 8px 11px;
+    font-size: 9px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-excluir:hover {
+    background-color: #842626;
+}
+
+.botao-excluir:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+.celula-acao { white-space: nowrap; }
+.celula-acao .botao-editar { margin-right: 6px; }
+
+
+.botao-desativar,
+.botao-ativar {
+    display: inline-block;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 8px 11px;
+    font-size: 9px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-desativar { background-color: #a83232; color: #fff; border-color: #a83232; }
+.botao-desativar:hover { background-color: #842626; }
+.botao-ativar { background-color: #287447; color: #fff; border-color: #287447; }
+.botao-ativar:hover { background-color: #205d39; }
+.botao-desativar:disabled,
+.botao-ativar:disabled { cursor: wait; opacity: .55; }

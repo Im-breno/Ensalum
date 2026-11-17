@@ -1,5 +1,4 @@
-/* Estilos exclusivos do conteúdo da página de reserva.
-   Cabeçalho, perfil e menu lateral reutilizam menu/menu.css. */
+
 .reserva-main {
   padding: 24px 24px 30px 23px;
   min-height: calc(100vh - 60px);
@@ -36,3 +35,9 @@
 @media (max-width: 850px) { .content { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .reserva-main { padding: 80px 12px 24px; } }
 @media (max-width: 550px) { .reservation-form { padding: 14px; } .date-time { grid-template-columns: 1fr; gap: 0; } .form-footer { flex-wrap: wrap; } .form-footer button { flex: 1; } }
+
+.mensagem-reserva { display: none; margin: 14px 0 0; padding: 11px 13px; font-size: 12px; line-height: 1.5; }
+.mensagem-reserva.sucesso { display: block; color: #245b36; background: #eaf5ed; border: 1px solid #b8d9c1; }
+.mensagem-reserva.erro { display: block; color: #8a2929; background: #faeded; border: 1px solid #e5bcbc; }
+.form-footer button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 760px) { .content { grid-template-columns: 1fr; } .date-time { grid-template-columns: 1fr; gap: 0; } }

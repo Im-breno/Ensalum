@@ -1,8 +1,8 @@
 package com.ensalum.controller;
 
 
-import com.ensalum.database.model.RecursoSalaEntity;
 import com.ensalum.dto.RecursoSalaDto;
+import com.ensalum.dto.RecursoSalaRespostaDto;
 import com.ensalum.exception.BadRequestException;
 import com.ensalum.exception.NotFoundException;
 import com.ensalum.service.RecursoSalaService;
@@ -24,13 +24,13 @@ public class RecursoSalaController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<RecursoSalaEntity> listarRecursos() {
+    public List<RecursoSalaRespostaDto> listarRecursos() {
         return  recursoSalaService.listarRecursos();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarRecurso(@Valid @RequestBody RecursoSalaDto recursoSalaDto) throws BadRequestException {
+    public void criarRecurso(@Valid @RequestBody RecursoSalaDto recursoSalaDto) throws BadRequestException, NotFoundException {
         recursoSalaService.criarRecurso(recursoSalaDto);
     }
 

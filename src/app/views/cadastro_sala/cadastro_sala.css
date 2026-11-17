@@ -495,3 +495,16 @@ body {
     border-color: #414141;
 }
 
+
+/* Interações do formulário de cadastro */
+#room-form .buttons button { cursor: pointer; }
+#room-form .buttons button:disabled { opacity: .6; cursor: wait; }
+#room-form .form-message { margin: 12px 0 0; font-size: 13px; }
+#room-form .empty-resources { color: #777; padding: 5px; }
+#room-form .tag-close {
+    border: 0; background: transparent; color: inherit; cursor: pointer;
+    font-size: 18px; line-height: 1; padding: 0 0 0 8px;
+}
+#room-form .catalog-item { cursor: pointer; }
+#room-form .catalog-item:focus-visible { outline: 2px solid #555; outline-offset: 2px; }
+#room-form .catalog-info { list-style: none; padding: 12px; color: #777; }

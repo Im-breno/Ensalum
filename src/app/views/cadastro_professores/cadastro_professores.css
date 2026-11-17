@@ -84,7 +84,7 @@ body {
 
 .content-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     align-items: start;
 }
@@ -133,6 +133,21 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+input.fake-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: block;
+    height: 36px;
+    color: #222;
+    font-size: 12px;
+}
+
+input.fake-input:focus {
+    outline: 2px solid #555;
+    outline-offset: 1px;
 }
 
 .form-grid {
@@ -381,6 +396,9 @@ body {
 }
 
 .button {
+    cursor: pointer;
+    justify-content: center;
+    text-decoration: none;
     height: 25px;
     padding: 0 17px;
     border: 1px solid #bcbcbc;
@@ -391,6 +409,8 @@ body {
     display: flex;
     align-items: center;
 }
+
+.button:disabled { opacity: .6; cursor: wait; }
 
 .button.primary {
     background: #414141;
@@ -407,7 +427,22 @@ body {
         margin-top: 5px;
     }
 
-    .form-grid {
+    input.fake-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: block;
+    height: 36px;
+    color: #222;
+    font-size: 12px;
+}
+
+input.fake-input:focus {
+    outline: 2px solid #555;
+    outline-offset: 1px;
+}
+
+.form-grid {
         grid-template-columns: 1fr;
     }
 

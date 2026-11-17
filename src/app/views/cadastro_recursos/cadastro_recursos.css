@@ -198,3 +198,14 @@ body {
     padding: 24px 12px 24px;
   }
 }
+
+
+/* Controles funcionais do cadastro */
+#resource-name { background: #eee; }
+.room-row { width: 100%; border: 0; text-align: left; background: transparent; cursor: pointer; font: inherit; }
+.room-row:hover { background: #e7e7e7; }
+.room-empty { padding: 16px; color: #777; }
+.chip { display: inline-flex; align-items: center; gap: 7px; }
+.chip button { border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 16px; color: inherit; }
+#form-message { color: #555; }
+#save-button:disabled { opacity: .6; cursor: wait; }

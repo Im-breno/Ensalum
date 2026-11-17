@@ -10,9 +10,11 @@ import java.util.Optional;
 @Repository
 public interface IProfessorRepository extends JpaRepository<ProfessorEntity, Long> {
 
-    public Optional<ProfessorEntity> findByEmail(String email);
+    Optional<ProfessorEntity> findByEmail(String email);
 
-    public Optional<ProfessorEntity> findById(Integer id);
+    Optional<ProfessorEntity> findByEmailIgnoreCase(String email);
 
-    public List<ProfessorEntity> findAll();
+    Optional<ProfessorEntity> findById(Integer id);
+
+    List<ProfessorEntity> findAll();
 }

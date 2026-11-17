@@ -91,293 +91,22 @@
                     <span class="required-info">* Campos obrigatórios</span>
                 </div>
 
-                <div class="form-grid">
-
+                <form id="form-professor" class="form-grid">
                     <div class="field full-width">
-                        <label>Nome completo *</label>
-                        <div class="fake-input">
-                            Mariana Oliveira Santos
-                        </div>
+                        <label for="nome">Nome completo *</label>
+                        <input class="fake-input" type="text" id="nome" name="nome" placeholder="Nome completo do professor" maxlength="150" required>
                     </div>
-
                     <div class="field">
-                        <label>E-mail *</label>
-                        <div class="fake-input">
-                            mariana.santos@instituicao.edu.br
-                        </div>
+                        <label for="email">E-mail *</label>
+                        <input class="fake-input" type="email" id="email" name="email" placeholder="professor@instituicao.edu.br" maxlength="180" required>
                     </div>
-
                     <div class="field">
-                        <label>Senha *</label>
-                        <div class="fake-input">
-                            <span>••••••••••</span>
-                            <span>◉</span>
-                        </div>
-                        <span class="field-note">
-                            Mínimo de 8 caracteres.
-                        </span>
+                        <label for="senha">Senha *</label>
+                        <input class="fake-input" type="password" id="senha" name="senha" placeholder="Mínimo de 8 caracteres" minlength="8" required>
+                        <span class="field-note">Mínimo de 8 caracteres.</span>
                     </div>
-
-                </div>
-            </div>
-
-            <div class="section-card reservations-card">
-
-                <div class="section-title">
-                    <span>Reservas semanais padrão</span>
-                    <span class="required-info">4 reservas / semana</span>
-                </div>
-
-                <p class="reservations-description">
-                    Defina os horários e as salas que se repetem a cada semana.<br>
-                    Um dia pode ter várias reservas. Adicione cada horário separadamente.
-                </p>
-
-                <details class="reservation-day" open>
-                    <summary>
-                        <span class="day-name">Segunda-feira</span>
-                        <span class="day-count">2 reservas</span>
-                    </summary>
-
-                    <div class="reservation-content">
-
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                            <div class="reservation-field">
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <div class="fake-input">12:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <div class="fake-input">Laboratório 02 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-
-                        <div class="add-reservation">
-                            + Adicionar reserva
-                        </div>
-
-                    </div>
-                </details>
-
-                <details class="reservation-day">
-                    <summary>
-                        <span class="day-name">Terça-feira</span>
-                        <span class="day-summary">Sem reservas</span>
-                        <span class="add-summary">+ Adicionar reserva</span>
-                    </summary>
-
-                    <div class="reservation-content">
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-                    </div>
-                </details>
-
-                <details class="reservation-day" open>
-                    <summary>
-                        <span class="day-name">Quarta-feira</span>
-                        <span class="day-count">1 reserva</span>
-                    </summary>
-
-                    <div class="reservation-content">
-
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">14:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">16:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 203 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-
-                        <div class="add-reservation">
-                            + Adicionar reserva
-                        </div>
-
-                    </div>
-                </details>
-
-                <details class="reservation-day">
-                    <summary>
-                        <span class="day-name">Quinta-feira</span>
-                        <span class="day-summary">Sem reservas</span>
-                        <span class="add-summary">+ Adicionar reserva</span>
-                    </summary>
-
-                    <div class="reservation-content">
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-                    </div>
-                </details>
-
-                <details class="reservation-day">
-                    <summary>
-                        <span class="day-name">Sexta-feira</span>
-                        <span class="day-count">1 reserva</span>
-                        <span class="day-summary">08:00-10:00 · Sala 101</span>
-                    </summary>
-
-                    <div class="reservation-content">
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-                    </div>
-                </details>
-
-                <details class="reservation-day">
-                    <summary>
-                        <span class="day-name">Sábado</span>
-                        <span class="day-summary">Sem reservas</span>
-                        <span class="add-summary">+ Adicionar reserva</span>
-                    </summary>
-
-                    <div class="reservation-content">
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-                    </div>
-                </details>
-
-                <details class="reservation-day">
-                    <summary>
-                        <span class="day-name">Domingo</span>
-                        <span class="day-summary">Sem reservas</span>
-                        <span class="add-summary">+ Adicionar reserva</span>
-                    </summary>
-
-                    <div class="reservation-content">
-                        <div class="reservation-grid">
-
-                            <div class="reservation-field">
-                                <label>Início *</label>
-                                <div class="fake-input">08:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Término *</label>
-                                <div class="fake-input">10:00 <span>◷</span></div>
-                            </div>
-
-                            <div class="reservation-field">
-                                <label>Sala *</label>
-                                <div class="fake-input">Sala 101 <span>⌄</span></div>
-                            </div>
-
-                            <div class="delete-button">▤</div>
-
-                        </div>
-                    </div>
-                </details>
-
-                <div class="weekly-note">
-                    Recorrência semanal · As reservas serão vinculadas a este professor.
-                </div>
-
+                    <p id="mensagem-formulario" class="field-note full-width" role="status" aria-live="polite"></p>
+                </form>
             </div>
 
             <div class="bottom-actions">
@@ -387,110 +116,60 @@
                 </span>
 
                 <div class="buttons">
-                    <div class="button">Cancelar</div>
-                    <div class="button primary">
-                        Cadastrar professor →
-                    </div>
+                    <button type="reset" form="form-professor" class="button">Limpar</button>
+                    <button type="submit" form="form-professor" class="button primary" id="cadastrar-professor">Cadastrar professor →</button>
                 </div>
 
             </div>
 
         </section>
 
-        <aside class="preview-column">
 
-            <div class="preview-heading">
-                Prévia do professor
-            </div>
-
-            <div class="preview-box">
-
-                <div class="preview-label">
-                    [ Prévia ]
-                </div>
-
-                <div class="preview-name">
-                    Mariana Oliveira Santos
-                </div>
-
-                <div class="preview-email">
-                    mariana.santos@instituicao.edu.br
-                </div>
-
-                <div class="preview-role">
-                    · Professor
-                </div>
-
-                <div class="preview-divider"></div>
-
-                <div class="preview-section-title">
-                    Reservas semanais padrão
-                </div>
-
-                <div class="preview-stats">
-                    4 reservas · 3 dias · 8h por semana
-                </div>
-
-                <div class="preview-schedule">
-
-                    <div class="preview-day">SEG</div>
-                    <div>
-                        08:00-10:00 · Sala 101<br>
-                        10:00-12:00 · Laboratório 02
-                    </div>
-
-                    <div class="preview-day">QUA</div>
-                    <div>14:00-16:00 · Sala 203</div>
-
-                    <div class="preview-day">SEX</div>
-                    <div>08:00-10:00 · Sala 101</div>
-
-                </div>
-
-                <div class="preview-footer">
-                    O acesso será criado ao confirmar o cadastro.
-                </div>
-
-            </div>
-
-            <div class="info-block">
-
-                <h3>Antes de cadastrar</h3>
-
-                <p>
-                    As reservas padrão se repetem toda semana,
-                    nos dias, horários e salas informados.
-                </p>
-
-            </div>
-
-            <div class="info-divider"></div>
-
-            <div class="info-block">
-
-                <h3>Evite sobreposição de horários</h3>
-
-                <p>
-                    Um professor não pode ter duas reservas
-                    no mesmo horário. Confira também a
-                    disponibilidade de cada sala.
-                </p>
-
-            </div>
-
-            <div class="info-block" style="margin-top: 25px">
-
-                <p>
-                    A prévia reflete os dados preenchidos ao lado.
-                </p>
-
-            </div>
-
-        </aside>
 
     </div>
 
 </main>
 
+<script src="../js/auth.js"></script>
+<script>
+    exigirPerfil("ADMIN");
+    const formulario = document.getElementById("form-professor");
+    const mensagem = document.getElementById("mensagem-formulario");
+    const botaoCadastrar = document.getElementById("cadastrar-professor");
+
+    formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        mensagem.textContent = "";
+        const dados = {
+            nome: formulario.elements.nome.value.trim(),
+            email: formulario.elements.email.value.trim(),
+            senha: formulario.elements.senha.value
+        };
+        if (!dados.nome || !dados.email || dados.senha.length < 8) {
+            mensagem.textContent = "Preencha os campos corretamente. A senha deve ter pelo menos 8 caracteres.";
+            mensagem.style.color = "#b42318";
+            return;
+        }
+        botaoCadastrar.disabled = true;
+        botaoCadastrar.textContent = "Cadastrando...";
+        try {
+            const resposta = await api("/professor/criar", {
+                method: "POST",
+                body: JSON.stringify(dados)
+            });
+            const resultado = await resposta.json().catch(() => ({}));
+            if (!resposta.ok) throw new Error(resultado.message || resultado.mensagem || "Não foi possível cadastrar o professor.");
+            mensagem.textContent = "Professor cadastrado com sucesso!";
+            mensagem.style.color = "#16803c";
+            formulario.reset();
+        } catch (erro) {
+            mensagem.textContent = erro.message || "Erro de conexão com o servidor.";
+            mensagem.style.color = "#b42318";
+        } finally {
+            botaoCadastrar.disabled = false;
+            botaoCadastrar.textContent = "Cadastrar professor →";
+        }
+    });
+</script>
 </body>
 </html>

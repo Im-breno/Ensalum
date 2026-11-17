@@ -1,10 +1,6 @@
 package com.ensalum.dto;
 
-import com.ensalum.database.model.ProfessorEntity;
-import com.ensalum.database.model.SalaEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
@@ -17,20 +13,18 @@ import java.time.LocalTime;
 @Setter
 @Builder
 public class ReservaDto {
-
-    @NotNull
+    private Integer id;
+    @NotNull(message = "Selecione uma sala")
     private Integer salaId;
-
-    @NotNull
+    private String salaNome;
     private Integer professorId;
-
-    @NotNull
+    private String professorNome;
+    @NotNull(message = "Informe a data da reserva")
     private LocalDate data;
-
-    @NotNull
+    @NotNull(message = "Informe o horário inicial")
     private LocalTime horarioInicial;
-
-    @NotNull
+    @NotNull(message = "Informe o horário final")
     private LocalTime horarioFinal;
-
+    @NotBlank(message = "Informe a descrição da reserva")
+    private String descricao;
 }

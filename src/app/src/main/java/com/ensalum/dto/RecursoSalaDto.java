@@ -2,6 +2,7 @@ package com.ensalum.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
+import java.util.Set;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -12,5 +13,7 @@ public class RecursoSalaDto {
 
     @NotBlank
     private String nome;
+
+    private Set<Integer> salasId;
 
 }

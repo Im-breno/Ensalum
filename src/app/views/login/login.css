@@ -226,3 +226,22 @@ body {
 .btn-visitante:hover {
     background: #d0d0d0;
 }
+
+.erro-login {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid #a33;
+    background: #ecd6d6;
+    color: #7a1f1f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.erro-login[hidden] {
+    display: none;
+}
+
+.btn-entrar:disabled {
+    opacity: .6;
+    cursor: wait;
+}

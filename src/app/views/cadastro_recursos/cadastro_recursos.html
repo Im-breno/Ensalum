@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ensalum | Cadastrar recurso</title>
   <link rel="stylesheet" href="../menu/menu.css">
+  <script src="../js/auth.js"></script>
+  <script>exigirPerfil("ADMIN");</script>
   <link rel="stylesheet" href="cadastro_recursos.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -67,7 +69,7 @@
     </div>
 
     <div class="content-grid">
-      <section class="form-panel">
+      <form class="form-panel" id="resource-form">
         <div class="panel-heading">
           <h2>Dados do recurso</h2>
           <span>* Campo obrigatório</span>
@@ -75,22 +77,18 @@
         <div class="rule"></div>
 
         <label class="field-label" for="resource-name">Nome do recurso <b>*</b></label>
-        <input id="resource-name" class="resource-input" type="text" value="Projetor" readonly>
+        <input id="resource-name" class="resource-input" type="text" placeholder="Ex.: Projetor" maxlength="100" required>
         <p class="hint">Use um nome simples para identificar o recurso, como Projetor ou Quadro branco.</p>
 
         <div class="rooms-heading">
           <h3>Salas onde está presente</h3>
-          <span id="selected-count">2 selecionadas</span>
+          <span id="selected-count">0 selecionadas</span>
         </div>
         <p class="rooms-description">Busque e selecione as salas que possuem este recurso.</p>
 
-        <div class="select-summary">
-          <div class="chips">
-            <span class="chip">Sala de Reuniões 01 <b>×</b></span>
-            <span class="chip">Sala de Treinamento <b>×</b></span>
-          </div>
-          <span class="select-placeholder">Selecionar salas...</span>
-          <span class="chevron">⌃</span>
+        <div class="select-summary" id="select-summary">
+          <div class="chips" id="selected-chips"><span class="select-placeholder">Nenhuma sala selecionada</span></div>
+          <span class="chevron">⌄</span>
         </div>
 
         <div class="room-picker">
@@ -98,49 +96,30 @@
             <input id="room-search" type="search" placeholder="Buscar sala pelo nome..." autocomplete="off">
             <span class="search-icon" aria-hidden="true"></span>
           </div>
-          <div class="room-list" id="room-list">
-            <div class="room-row" data-room="Sala de Reuniões 01">
-              <span class="fake-check checked">✓</span><span class="room-name">Sala de Reuniões 01</span><span class="room-status">Selecionada</span>
-            </div>
-            <div class="room-row" data-room="Sala de Reuniões 02">
-              <span class="fake-check"></span><span class="room-name">Sala de Reuniões 02</span><span class="room-status">+ Selecionar</span>
-            </div>
-            <div class="room-row" data-room="Sala de Treinamento">
-              <span class="fake-check checked">✓</span><span class="room-name">Sala de Treinamento</span><span class="room-status">Selecionada</span>
-            </div>
-            <div class="room-row" data-room="Auditório">
-              <span class="fake-check"></span><span class="room-name">Auditório</span><span class="room-status">+ Selecionar</span>
-            </div>
-            <div class="room-row" data-room="Sala de Videoconferência">
-              <span class="fake-check"></span><span class="room-name">Sala de Videoconferência</span><span class="room-status">+ Selecionar</span>
-            </div>
-          </div>
+          <div class="room-list" id="room-list"><p class="room-empty">Carregando salas...</p></div>
           <div class="list-footer">
-            <span id="result-count">Exibindo 5 de 5 salas</span>
+            <span id="result-count">Carregando salas...</span>
             <span>Seleção múltipla</span>
           </div>
         </div>
         <p class="bottom-hint">Vincule apenas as salas em que o recurso já está disponível para uso.</p>
 
         <div class="form-actions">
-          <span>Confira os dados antes de cadastrar o recurso.</span>
+          <span id="form-message" role="status" aria-live="polite">Confira os dados antes de cadastrar o recurso.</span>
           <div class="buttons">
-            <button class="btn btn-secondary" type="button">Cancelar</button>
-            <button class="btn btn-primary" type="button">Cadastrar recurso <b>→</b></button>
+            <button class="btn btn-secondary" id="cancel-button" type="button">Cancelar</button>
+            <button class="btn btn-primary" id="save-button" type="submit">Cadastrar recurso <b>→</b></button>
           </div>
         </div>
-      </section>
+      </form>
 
       <aside class="right-column">
         <div class="preview-title">Prévia do recurso</div>
         <section class="preview-card">
           <span class="preview-label">[ Prévia ]</span>
-          <h2>Projetor</h2>
-          <p>Disponível em 2 salas</p>
-          <ul>
-            <li>Sala de Reuniões 01</li>
-            <li>Sala de Treinamento</li>
-          </ul>
+          <h2 id="preview-name">Novo recurso</h2>
+          <p id="preview-count">Disponível em 0 salas</p>
+          <ul id="preview-rooms"><li>Nenhuma sala selecionada</li></ul>
           <div class="preview-rule"></div>
           <small>O recurso será criado ao confirmar o cadastro.</small>
         </section>
@@ -154,5 +133,6 @@
       </aside>
     </div>
   </main>
+  <script src="cadastro_recursos.js"></script>
 </body>
 </html>

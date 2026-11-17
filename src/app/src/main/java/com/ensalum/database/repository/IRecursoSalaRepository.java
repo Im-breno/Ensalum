@@ -14,5 +14,7 @@ public interface IRecursoSalaRepository extends JpaRepository<RecursoSalaEntity,
 
     Optional<RecursoSalaEntity> findByNome(String nome);
 
+    Optional<RecursoSalaEntity> findByNomeIgnoreCase(String nome);
+
     List<RecursoSalaEntity> findAll();
 }

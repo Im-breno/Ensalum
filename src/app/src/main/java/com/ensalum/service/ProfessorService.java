@@ -1,71 +1,73 @@
 package com.ensalum.service;
 
-
+import com.ensalum.database.model.FuncaoEnum;
 import com.ensalum.database.model.ProfessorEntity;
-import com.ensalum.database.model.ReservaEntity;
 import com.ensalum.database.repository.IProfessorRepository;
+import com.ensalum.database.repository.IReservaRepository;
+import com.ensalum.database.repository.IReservaSemanalRepository;
 import com.ensalum.dto.ProfessorDto;
+import com.ensalum.dto.ProfessorRespostaDto;
 import com.ensalum.exception.BadRequestException;
 import com.ensalum.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.aspectj.weaver.ast.Not;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class ProfessorService {
 
     private final IProfessorRepository professorRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final IReservaRepository reservaRepository;
+    private final IReservaSemanalRepository reservaSemanalRepository;
 
-    public List<ProfessorEntity> findAll() {
-        return professorRepository.findAll();
-    }
-
-
-    // cria
-    public void criarProfessor(ProfessorDto professorDto) throws BadRequestException {
-        ProfessorEntity professor = professorRepository.findByEmail(professorDto.getEmail()).orElse(null);
-
-        if (professor != null){
-            throw new BadRequestException("Professor já existe");
+    public ProfessorRespostaDto criarProfessor(ProfessorDto professorDto) throws BadRequestException {
+        String email = professorDto.getEmail().trim().toLowerCase();
+        if (professorRepository.findByEmailIgnoreCase(email).isPresent()) {
+            throw new BadRequestException("Já existe um usuário cadastrado com este e-mail");
         }
 
-        professor = ProfessorEntity.builder()
-                .email(professorDto.getEmail())
-                .nome(professorDto.getNome())
-                .senha(professorDto.getSenha()) // TODO Fazer Hash depois
+        ProfessorEntity professor = ProfessorEntity.builder()
+                .nome(professorDto.getNome().trim())
+                .email(email)
+                .senha(passwordEncoder.encode(professorDto.getSenha()))
                 .reservas(null)
                 .isAtivo(true)
+                .funcao(FuncaoEnum.PROFESSOR)
                 .build();
-        professorRepository.save(professor);
+
+        return ProfessorRespostaDto.de(professorRepository.save(professor));
     }
 
-    //delete
-    public void desativarProfessor(Integer id) throws NotFoundException, BadRequestException { //throws exceção
-
+    @Transactional
+    public ProfessorRespostaDto alternarStatusProfessor(Integer id) throws NotFoundException {
         ProfessorEntity professor = buscarProfessorPorId(id);
 
-        if (!professor.isAtivo()) {
-           throw new BadRequestException("Professor já está inativo");
+        if (professor.isAtivo()) {
+            // Ao desativar, remove reservas pontuais e recorrentes do professor.
+            reservaRepository.deleteByProfessor(professor);
+            reservaSemanalRepository.deleteByProfessor(professor);
+            professor.setAtivo(false);
+        } else {
+            professor.setAtivo(true);
         }
 
-        professor.setAtivo(false);
-        professorRepository.save(professor);
-
+        return ProfessorRespostaDto.de(professorRepository.save(professor));
     }
 
-    //get
-    public List<ProfessorEntity> listarProfessores() {
-        return professorRepository.findAll();
+    public List<ProfessorRespostaDto> listarProfessores() {
+        return professorRepository.findAll().stream()
+                .filter(professor -> professor.getFuncao() == FuncaoEnum.PROFESSOR)
+                .map(ProfessorRespostaDto::de)
+                .toList();
     }
 
     public ProfessorEntity buscarProfessorPorId(Integer id) throws NotFoundException {
-        return professorRepository.findById(id).orElseThrow(() -> new NotFoundException("Professor não encontrado"));
+        return professorRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Professor não encontrado"));
     }
-
 }

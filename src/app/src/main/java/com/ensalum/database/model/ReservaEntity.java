@@ -36,4 +36,7 @@ public class ReservaEntity {
 
     @Column(nullable = false)
     private LocalTime horarioFinal;
+
+    @Column(nullable = false)
+    private String descricao;
 }
