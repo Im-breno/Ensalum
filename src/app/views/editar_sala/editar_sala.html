@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="editar_sala.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="../js/auth.js"></script>
-  <script>exigirPerfil("ADMIN");</script>
 </head>
 <body>
   <header class="cabecalho">
@@ -37,7 +36,7 @@
       <span class="sidebar-label">Cadastro de professores</span>
     </a>
     <div class="sidebar-bottom">
-      <a class="link-sidebar" href="../login/login.html" onclick="logout(); return false;" title="Sair">
+      <a class="link-sidebar" href="../login/login.html" data-logout title="Sair">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg>
         <span class="sidebar-label">Sair</span>
       </a>

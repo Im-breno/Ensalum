@@ -7,6 +7,7 @@ const PAGINA_LOGIN = "../login/login.html";
 const PAGINA_POR_FUNCAO = {
     ADMIN: "../admin/admin.html",
     PROFESSOR: "../menu/index.html",
+    VISITANTE: "../busca/busca.html",
 };
 
 async function login(email, senha) {
@@ -21,6 +22,16 @@ async function login(email, senha) {
         throw new Error(erro?.message || "Não foi possível entrar. Tente novamente.");
     }
 
+    const {token, nome, funcao} = await resp.json();
+    localStorage.setItem("token", token);
+    localStorage.setItem("nome", nome);
+    localStorage.setItem("funcao", funcao);
+    return funcao;
+}
+
+async function loginVisitante() {
+    const resp = await fetch(API + "/login/visitante", { method: "POST" });
+    if (!resp.ok) throw new Error("Não foi possível entrar como visitante.");
     const {token, nome, funcao} = await resp.json();
     localStorage.setItem("token", token);
     localStorage.setItem("nome", nome);
@@ -50,8 +61,19 @@ function usuarioLogado() {
 function exigirPerfil(funcao) {
     const usuario = usuarioLogado();
     if (!usuario || (funcao && usuario.funcao !== funcao)) {
-        window.location.href = PAGINA_LOGIN;
+        window.location.replace(usuario ? paginaInicial(usuario.funcao) : PAGINA_LOGIN);
+        return false;
     }
+    return true;
+}
+
+function exigirPerfis(...funcoes) {
+    const usuario = usuarioLogado();
+    if (!usuario || !funcoes.includes(usuario.funcao)) {
+        window.location.replace(usuario ? paginaInicial(usuario.funcao) : PAGINA_LOGIN);
+        return false;
+    }
+    return true;
 }
 
 // fetch já com o token. 401 = token ausente/expirado -> volta pro login. 403 = logado, mas sem permissão.
@@ -101,3 +123,11 @@ if (document.readyState === "loading") {
 } else {
     atualizarCabecalhoProfessor();
 }
+
+// Links/botões de sair: basta marcar o elemento com o atributo data-logout (sem JavaScript inline no HTML).
+document.addEventListener("click", (evento) => {
+    const gatilho = evento.target.closest("[data-logout]");
+    if (!gatilho) return;
+    evento.preventDefault();
+    logout();
+});

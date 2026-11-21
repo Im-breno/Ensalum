@@ -1,7 +1,16 @@
 (function () {
     "use strict";
 
-    exigirPerfil("PROFESSOR");
+    if (!exigirPerfis("PROFESSOR", "VISITANTE")) return;
+    const visitante = localStorage.getItem("funcao") === "VISITANTE";
+    if (visitante) {
+        document.querySelectorAll('.sidebar a[href="../menu/index.html"], .sidebar a[href="../agenda/agenda.html"], .sidebar a[href="../reserva/reserva.html"]').forEach(link => link.remove());
+        document.querySelector(".nome-professor").textContent = "Visitante";
+        document.querySelector(".foto-professor").textContent = "V";
+        document.querySelectorAll('.sidebar a[href="#"]').forEach(link => link.remove());
+        document.querySelector(".perfil-professor").setAttribute("aria-label", "Perfil de visitante");
+        document.querySelector(".busca-titulo .subtitulo").textContent = "Consulte a disponibilidade das salas utilizando os filtros abaixo.";
+    }
 
     const form = document.querySelector(".filtros-busca");
     const campoData = document.getElementById("busca-data");
@@ -14,7 +23,6 @@
     const nota = document.getElementById("nota-resultados");
     const detalhesRecursos = document.querySelector(".filtro-recursos");
 
-    document.querySelector(".nome-professor").textContent = localStorage.getItem("nome") || "Professor";
     campoData.value = dataLocalISO(new Date());
     campoData.min = campoData.value;
 
@@ -168,7 +176,12 @@
 
             card.append(topo, titulo, capacidade, recursos, periodo);
 
-            if (sala.disponivel) {
+            if (visitante) {
+                const consulta = document.createElement("span");
+                consulta.className = "botao-reserva indisponivel";
+                consulta.textContent = "Somente consulta";
+                card.appendChild(consulta);
+            } else if (sala.disponivel) {
                 const link = document.createElement("a");
                 link.className = "botao-reserva";
                 link.href = `../reserva/reserva.html?data=${encodeURIComponent(campoData.value)}&horarioInicial=${encodeURIComponent(inicio)}`;

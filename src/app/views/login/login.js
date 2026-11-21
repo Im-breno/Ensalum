@@ -25,3 +25,20 @@ form.addEventListener("submit", async (evento) => {
         botao.disabled = false;
     }
 });
+
+
+const botaoVisitante = document.querySelector(".btn-visitante");
+botaoVisitante.addEventListener("click", async (evento) => {
+    evento.preventDefault();
+    botaoVisitante.style.pointerEvents = "none";
+    botaoVisitante.textContent = "Entrando...";
+    try {
+        const funcao = await loginVisitante();
+        window.location.href = paginaInicial(funcao);
+    } catch (e) {
+        erro.textContent = e.message || "Não foi possível entrar como visitante.";
+        erro.hidden = false;
+        botaoVisitante.style.pointerEvents = "";
+        botaoVisitante.textContent = "Visitante";
+    }
+});
