@@ -33,11 +33,19 @@ public class FiltroToken extends OncePerRequestFilter {
             String email = tokenService.validarToken(token);
 
             if (email != null) {
-                professorRepository.findByEmail(email).filter(ProfessorEntity::isEnabled).ifPresent(professor -> {
+                String funcao = tokenService.validarFuncao(token);
+                if ("VISITANTE".equals(funcao) && "visitante".equals(email)) {
+                    var autoridade = new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_VISITANTE");
                     var autenticacao = new UsernamePasswordAuthenticationToken(
-                            professor, null, professor.getAuthorities());
+                            "visitante", null, java.util.List.of(autoridade));
                     SecurityContextHolder.getContext().setAuthentication(autenticacao);
-                });
+                } else {
+                    professorRepository.findByEmail(email).filter(ProfessorEntity::isEnabled).ifPresent(professor -> {
+                        var autenticacao = new UsernamePasswordAuthenticationToken(
+                                professor, null, professor.getAuthorities());
+                        SecurityContextHolder.getContext().setAuthentication(autenticacao);
+                    });
+                }
             }
         }
 

@@ -43,22 +43,23 @@ public class SegurancaConfig {
                 // sem token / token inválido ou expirado -> 401 (o front usa isso para voltar ao login)
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/login").permitAll()                 //LOGIN
+                        .requestMatchers(HttpMethod.POST, "/login", "/login/visitante").permitAll()                 //LOGIN
                         .requestMatchers(HttpMethod.POST, "/professor/criar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/professor").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/professor/{id}/status").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/salas", "/salas/busca", "/salas/opcoes").permitAll() //SALAS
+                        .requestMatchers(HttpMethod.GET, "/salas/busca").hasAnyRole("ADMIN", "PROFESSOR", "VISITANTE")
+                        .requestMatchers(HttpMethod.GET, "/salas", "/salas/opcoes").hasAnyRole("ADMIN", "PROFESSOR") //SALAS
                         .requestMatchers(HttpMethod.POST, "/salas/criar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/salas/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/salas/{id}").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/recursos").permitAll()               //RECURSOS
+                        .requestMatchers(HttpMethod.GET, "/recursos").hasAnyRole("ADMIN", "PROFESSOR", "VISITANTE")               //RECURSOS
                         .requestMatchers(HttpMethod.POST, "/recursos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/recursos/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/recursos/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/reservas/minhas", "/reservas/minhas/hoje").hasRole("PROFESSOR") //RESERVAS
                         .requestMatchers(HttpMethod.POST, "/reservas").hasRole("PROFESSOR")
                         .requestMatchers(HttpMethod.GET, "/reservas").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/reservas/{id}").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/reservas/{id}").hasRole("PROFESSOR")
                         .requestMatchers(HttpMethod.POST, "/admin").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(filtroToken, UsernamePasswordAuthenticationFilter.class)

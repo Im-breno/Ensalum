@@ -4,10 +4,34 @@
     if (!exigirPerfis("PROFESSOR", "VISITANTE")) return;
     const visitante = localStorage.getItem("funcao") === "VISITANTE";
     if (visitante) {
-        document.querySelectorAll('.sidebar a[href="../menu/index.html"], .sidebar a[href="../agenda/agenda.html"], .sidebar a[href="../reserva/reserva.html"]').forEach(link => link.remove());
+        const sidebar = document.querySelector(".sidebar");
+        sidebar.classList.add("visitante");
+
+        // O visitante só mantém a busca e a opção de sair no rodapé da sidebar.
+        sidebar.querySelectorAll('a[href="../menu/index.html"], a[href="../agenda/agenda.html"], a[href="../reserva/reserva.html"], a[href="#"]').forEach(link => link.remove());
+
+        // Garante que o atalho de logout esteja sempre presente no final da sidebar.
+        let areaInferior = sidebar.querySelector(".sidebar-bottom");
+        if (!areaInferior) {
+            areaInferior = document.createElement("div");
+            areaInferior.className = "sidebar-bottom";
+            sidebar.appendChild(areaInferior);
+        }
+
+        let linkSair = areaInferior.querySelector("[data-logout]");
+        if (!linkSair) {
+            linkSair = document.createElement("a");
+            linkSair.className = "link-sidebar";
+            linkSair.href = "../login/login.html";
+            linkSair.setAttribute("data-logout", "");
+            linkSair.setAttribute("aria-label", "Sair da conta");
+            linkSair.title = "Sair da conta";
+            linkSair.innerHTML = '<span class="sidebar-icon" aria-hidden="true">↗</span><span class="sidebar-label">Sair da conta</span>';
+            areaInferior.appendChild(linkSair);
+        }
+
         document.querySelector(".nome-professor").textContent = "Visitante";
         document.querySelector(".foto-professor").textContent = "V";
-        document.querySelectorAll('.sidebar a[href="#"]').forEach(link => link.remove());
         document.querySelector(".perfil-professor").setAttribute("aria-label", "Perfil de visitante");
         document.querySelector(".busca-titulo .subtitulo").textContent = "Consulte a disponibilidade das salas utilizando os filtros abaixo.";
     }

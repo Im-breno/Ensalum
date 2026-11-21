@@ -101,8 +101,6 @@ a { color: inherit; text-decoration: none; }
   left: 0;
   z-index: 5;
   width: 41px;
-  height: calc(100vh - 60px);
-  height: calc(100dvh - 60px);
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -194,6 +192,17 @@ a { color: inherit; text-decoration: none; }
 }
 
 .sidebar-bottom .link-sidebar { font-size: 15px; }
+
+/* No perfil visitante, o botão de saída permanece fixado no rodapé da sidebar. */
+.sidebar.visitante .sidebar-bottom {
+  margin-top: auto;
+  flex: 0 0 auto;
+  padding-bottom: 10px;
+}
+
+.sidebar.visitante .sidebar-bottom .link-sidebar {
+  cursor: pointer;
+}
 
 /* ===================================================================
    Conteúdo da página: Busca de salas
@@ -691,8 +700,6 @@ a.botao-reserva:hover { background: #5a5a5a; }
   .sidebar {
     top: 58px;
     width: 36px;
-    height: calc(100vh - 58px);
-    height: calc(100dvh - 58px);
   }
   .sidebar:hover,
   .sidebar:focus-within { width: 36px; }
