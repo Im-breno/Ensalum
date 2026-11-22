@@ -1,5 +1,3 @@
-// Autenticação do front-end (JWT guardado no localStorage).
-// Pressupõe que cada página fica em views/<pasta>/<pagina>.html (um nível de profundidade).
 
 const API = "http://localhost:8081";
 
@@ -56,8 +54,6 @@ function usuarioLogado() {
     return {token, nome: localStorage.getItem("nome"), funcao: localStorage.getItem("funcao")};
 }
 
-// Use no topo de páginas restritas: exigirPerfil("ADMIN") ou exigirPerfil() para qualquer usuário logado.
-// É só conveniência de navegação — quem garante a segurança de verdade é o back-end.
 function exigirPerfil(funcao) {
     const usuario = usuarioLogado();
     if (!usuario || (funcao && usuario.funcao !== funcao)) {
@@ -76,7 +72,6 @@ function exigirPerfis(...funcoes) {
     return true;
 }
 
-// fetch já com o token. 401 = token ausente/expirado -> volta pro login. 403 = logado, mas sem permissão.
 async function api(caminho, opcoes = {}) {
     const token = localStorage.getItem("token");
     const resp = await fetch(API + caminho, {
@@ -95,8 +90,6 @@ async function api(caminho, opcoes = {}) {
 }
 
 
-// Atualiza automaticamente o cabeçalho das páginas de professor.
-// As páginas administrativas permanecem com a identificação "Administração".
 function iniciaisDoNome(nome) {
     const partes = (nome || "").trim().split(/\s+/).filter(Boolean);
     const ignorar = new Set(["de", "da", "do", "das", "dos", "e"]);
@@ -124,7 +117,6 @@ if (document.readyState === "loading") {
     atualizarCabecalhoProfessor();
 }
 
-// Links/botões de sair: basta marcar o elemento com o atributo data-logout (sem JavaScript inline no HTML).
 document.addEventListener("click", (evento) => {
     const gatilho = evento.target.closest("[data-logout]");
     if (!gatilho) return;

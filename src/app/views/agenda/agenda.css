@@ -190,8 +190,6 @@ a { color: inherit; text-decoration: none; }
 
 .agenda-content {
   max-width: 1800px;
-  /* Centraliza o conteúdo na área à direita da sidebar quando a tela é larga
-     (41px = sidebar; 23px/32px = padding esquerdo/direito do conteúdo) */
   margin-left: max(41px, calc(50% - 875px));
   margin-right: auto;
 }
@@ -518,7 +516,6 @@ a { color: inherit; text-decoration: none; }
   .week-navigation strong { font-size: 10px; }
 }
 
-/* Cartões de reserva preenchidos com os dados retornados pela API. */
 .booking-card { width: 100%; min-width: 0; }
 .booking-description { margin-top: 3px; color: #666; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
 .booking-continuation { display: block; width: 100%; padding: 4px; border-left: 2px solid #777; color: #666; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
@@ -526,7 +523,6 @@ a { color: inherit; text-decoration: none; }
 .calendar-error { color: #8b3030; }
 
 
-/* Cabeçalho do cartão e ação para excluir a própria reserva. */
 .booking-card-header {
   display: flex;
   align-items: flex-start;
@@ -560,4 +556,17 @@ a { color: inherit; text-decoration: none; }
 .booking-delete:disabled {
   opacity: .5;
   cursor: wait;
+}
+
+.legend-square.weekly { background: repeating-linear-gradient(45deg, #777, #777 2px, #d1d1d1 2px, #d1d1d1 4px); border-color: #777; }
+.booking-card.weekly { border-left: 2px solid #555; padding-left: 4px; }
+.booking-card.weekly .booking-title i { background: transparent; border: 1px solid #626262; }
+.booking-weekly-tag {
+  flex: 0 0 auto;
+  padding: 1px 3px;
+  border: 1px solid #777;
+  color: #555;
+  font-size: 7px;
+  letter-spacing: .04em;
+  line-height: 1.2;
 }

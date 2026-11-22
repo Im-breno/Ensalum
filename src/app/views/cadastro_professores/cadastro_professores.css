@@ -515,3 +515,59 @@ body {
 .main-content .breadcrumb {
     font-size: 12px;
 }
+
+.reservation-grid {
+    grid-template-columns: 96px 96px minmax(120px, 1fr) minmax(150px, 1.6fr) 32px;
+}
+
+select.fake-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    color: #222;
+    font-size: 12px;
+}
+
+.reservation-field .fake-input {
+    height: 30px;
+}
+
+.reservation-day summary .day-count {
+    font-size: 11px;
+}
+
+.reservation-day summary .day-name {
+    font-size: 12px;
+}
+
+.reservation-field label {
+    font-size: 11px;
+}
+
+.delete-button {
+    height: 30px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.add-reservation {
+    height: 28px;
+}
+
+@media (max-width: 760px) {
+    .reservation-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation-field:nth-child(3),
+    .reservation-field:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .delete-button {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        justify-self: end;
+        width: 100%;
+    }
+}

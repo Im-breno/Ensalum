@@ -185,7 +185,6 @@ body {
   .btn { flex: 1; min-width: 0; }
 }
 
-/* Cabeçalho e navegação lateral compartilhados com Cadastro de Professores */
 .page {
   margin-left: 41px;
   padding: 24px 32px 30px;
@@ -200,7 +199,6 @@ body {
 }
 
 
-/* Controles funcionais do cadastro */
 #resource-name { background: #eee; }
 .room-row { width: 100%; border: 0; text-align: left; background: transparent; cursor: pointer; font: inherit; }
 .room-row:hover { background: #e7e7e7; }

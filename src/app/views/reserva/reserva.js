@@ -14,7 +14,6 @@
     document.getElementById("nome-professor").textContent = localStorage.getItem("nome") || "Professor";
     atualizarLimitesData();
 
-    // Recupera a data e o horário enviados pela célula selecionada na agenda.
     const parametros = new URLSearchParams(window.location.search);
     const dataSelecionada = parametros.get("data");
     const horarioSelecionado = parametros.get("horarioInicial");
@@ -47,7 +46,6 @@
             return;
         }
 
-        // Impede reservas cujo horário de início já passou no dia atual.
         const agora = new Date();
         if (campoData.value === dataLocalISO(agora)) {
             const [hora, minuto] = horarioInicial.split(":").map(Number);

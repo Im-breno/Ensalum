@@ -7,10 +7,8 @@
         const sidebar = document.querySelector(".sidebar");
         sidebar.classList.add("visitante");
 
-        // O visitante só mantém a busca e a opção de sair no rodapé da sidebar.
         sidebar.querySelectorAll('a[href="../menu/index.html"], a[href="../agenda/agenda.html"], a[href="../reserva/reserva.html"], a[href="#"]').forEach(link => link.remove());
 
-        // Garante que o atalho de logout esteja sempre presente no final da sidebar.
         let areaInferior = sidebar.querySelector(".sidebar-bottom");
         if (!areaInferior) {
             areaInferior = document.createElement("div");

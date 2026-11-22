@@ -6,6 +6,8 @@
     const dayNames = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
     const monthNames = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
+    const INDICE_DIA = {SEGUNDA: 0, TERCA: 1, QUARTA: 2, QUINTA: 3, SEXTA: 4};
+
     const calendarGrid = document.getElementById("calendar-grid");
     const weekRangeEl = document.getElementById("week-range");
     const weekNumberEl = document.getElementById("week-number");
@@ -18,6 +20,7 @@
     const hoje = stripTime(new Date());
     let deslocamentoSemana = 0;
     let reservas = [];
+    let reservasSemanais = [];
 
     if (nomeProfessorEl) {
         nomeProfessorEl.textContent = localStorage.getItem("nome") || "Professor";
@@ -38,12 +41,20 @@
     async function carregarReservas() {
         calendarGrid.innerHTML = '<div class="calendar-message">Carregando suas reservas...</div>';
         try {
-            const resposta = await api("/reservas/minhas");
-            if (!resposta.ok) {
-                const erro = await resposta.json().catch(() => null);
+            const [respostaPontuais, respostaSemanais] = await Promise.all([
+                api("/reservas/minhas"),
+                api("/reservas/minhas/semanais")
+            ]);
+            if (!respostaPontuais.ok) {
+                const erro = await respostaPontuais.json().catch(() => null);
                 throw new Error(erro?.message || "Não foi possível carregar suas reservas.");
             }
-            reservas = await resposta.json();
+            if (!respostaSemanais.ok) {
+                const erro = await respostaSemanais.json().catch(() => null);
+                throw new Error(erro?.message || "Não foi possível carregar suas reservas semanais.");
+            }
+            reservas = await respostaPontuais.json();
+            reservasSemanais = await respostaSemanais.json();
             renderizarSemana();
         } catch (erro) {
             calendarGrid.innerHTML = "";
@@ -61,10 +72,20 @@
 
         const inicio = dias[0];
         const fim = addDays(dias[6], 1);
-        const reservasSemana = reservas.filter(function (reserva) {
+        const reservasPontuais = reservas.filter(function (reserva) {
             const data = parseDate(reserva.data);
             return data >= inicio && data < fim;
         });
+        const ocorrenciasSemanais = [];
+        reservasSemanais.forEach(function (semanal) {
+            const indiceDia = INDICE_DIA[semanal.dia];
+            if (indiceDia === undefined) return;
+            ocorrenciasSemanais.push(Object.assign({}, semanal, {
+                data: formatDateKey(dias[indiceDia]),
+                semanal: true
+            }));
+        });
+        const reservasSemana = reservasPontuais.concat(ocorrenciasSemanais);
 
         atualizarToolbar(dias, reservasSemana);
         construirCalendario(dias, reservasSemana);
@@ -137,7 +158,7 @@
                         const comecaNesteBloco = horarioInicialEmMinutos(reserva) >= hora * 60 && horarioInicialEmMinutos(reserva) < (hora + 1) * 60;
                         if (comecaNesteBloco) {
                             const cartao = document.createElement("div");
-                            cartao.className = "booking-card";
+                            cartao.className = reserva.semanal ? "booking-card weekly" : "booking-card";
 
                             const cabecalhoCartao = document.createElement("div");
                             cabecalhoCartao.className = "booking-card-header";
@@ -149,19 +170,26 @@
                             sala.textContent = reserva.salaNome || ("Sala " + reserva.salaId);
                             titulo.append(marcador, sala);
 
-                            const botaoExcluir = document.createElement("button");
-                            botaoExcluir.type = "button";
-                            botaoExcluir.className = "booking-delete";
-                            botaoExcluir.textContent = "×";
-                            botaoExcluir.title = "Excluir minha reserva";
-                            botaoExcluir.setAttribute("aria-label", "Excluir reserva");
-                            botaoExcluir.addEventListener("click", function (evento) {
-                                evento.preventDefault();
-                                evento.stopPropagation();
-                                excluirReserva(reserva, botaoExcluir);
-                            });
-
-                            cabecalhoCartao.append(titulo, botaoExcluir);
+                            if (reserva.semanal) {
+                                const etiqueta = document.createElement("small");
+                                etiqueta.className = "booking-weekly-tag";
+                                etiqueta.textContent = "SEMANAL";
+                                etiqueta.title = "Reserva semanal fixa, cadastrada pelo administrador";
+                                cabecalhoCartao.append(titulo, etiqueta);
+                            } else {
+                                const botaoExcluir = document.createElement("button");
+                                botaoExcluir.type = "button";
+                                botaoExcluir.className = "booking-delete";
+                                botaoExcluir.textContent = "×";
+                                botaoExcluir.title = "Excluir minha reserva";
+                                botaoExcluir.setAttribute("aria-label", "Excluir reserva");
+                                botaoExcluir.addEventListener("click", function (evento) {
+                                    evento.preventDefault();
+                                    evento.stopPropagation();
+                                    excluirReserva(reserva, botaoExcluir);
+                                });
+                                cabecalhoCartao.append(titulo, botaoExcluir);
+                            }
                             const horarioReserva = document.createElement("div");
                             horarioReserva.className = "booking-location";
                             horarioReserva.textContent = formatTime(reserva.horarioInicial) + " – " + formatTime(reserva.horarioFinal);

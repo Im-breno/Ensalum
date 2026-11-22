@@ -108,7 +108,7 @@ async function alternarStatusProfessor(professor, botao) {
     try {
         const resposta = await api(`/professor/${professor.id}/status`, { method: "PATCH" });
         if (!resposta.ok) throw new Error(await mensagemErro(resposta, "Não foi possível alterar o status do professor."));
-        await Promise.all([carregarProfessores(), carregarReservas()]);
+        await Promise.all([carregarProfessores(), carregarReservas(), carregarReservasSemanais()]);
     } catch (erro) {
         alert(erro.message);
         botao.disabled = false;
@@ -255,7 +255,6 @@ async function carregarReservas() {
 
         const reservas = await resposta.json();
         document.getElementById("contador-reservas").textContent = reservas.length;
-        // A API já entrega da mais recente para a mais antiga.
         preencherTabelaReservas(tabelaTodas, reservas);
         preencherTabelaReservas(tabelaRecentes, reservas, 4);
     } catch (erro) {
@@ -273,3 +272,57 @@ async function carregarReservas() {
 }
 
 carregarReservas();
+
+
+const ROTULO_DIA = {
+    SEGUNDA: "Segunda-feira",
+    TERCA: "Terça-feira",
+    QUARTA: "Quarta-feira",
+    QUINTA: "Quinta-feira",
+    SEXTA: "Sexta-feira"
+};
+
+async function carregarReservasSemanais() {
+    const corpo = document.getElementById("lista-reservas-semanais");
+
+    function linhaMensagem(texto) {
+        corpo.replaceChildren();
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+        celula.colSpan = 5;
+        celula.textContent = texto;
+        linha.appendChild(celula);
+        corpo.appendChild(linha);
+    }
+
+    try {
+        const resposta = await api("/reservas/semanais");
+        if (!resposta.ok) throw new Error("Não foi possível carregar as reservas semanais.");
+        const semanais = await resposta.json();
+        if (!semanais.length) {
+            linhaMensagem("Nenhuma reserva semanal cadastrada.");
+            return;
+        }
+        corpo.replaceChildren();
+        semanais.forEach(reserva => {
+            const linha = document.createElement("tr");
+            const valores = [
+                reserva.salaNome || "Sala não identificada",
+                reserva.professorNome || "Professor não identificado",
+                ROTULO_DIA[reserva.dia] || reserva.dia,
+                `${formatarHorario(reserva.horarioInicial)}–${formatarHorario(reserva.horarioFinal)}`,
+                reserva.descricao || "—"
+            ];
+            valores.forEach(valor => {
+                const celula = document.createElement("td");
+                celula.textContent = valor;
+                linha.appendChild(celula);
+            });
+            corpo.appendChild(linha);
+        });
+    } catch (erro) {
+        linhaMensagem(erro.message);
+    }
+}
+
+carregarReservasSemanais();

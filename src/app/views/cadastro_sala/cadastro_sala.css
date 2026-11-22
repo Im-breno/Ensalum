@@ -8,15 +8,14 @@ body {
     color: #333;
     font-size: 14px;
     margin: 0;
-    padding-top: 60px; /* Compensa a altura do cabeçalho fixo do menu.css */
+    padding-top: 60px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* O .main-content herda o posicionamento do menu.css, mas ajustamos os paddings específicos para o cadastro */
 .main-content {
-    margin-left: 41px; /* Espaço da barra lateral recolhida */
+    margin-left: 41px;
     padding: 24px 32px;
     background-color: #d8d8d8;
     flex: 1;
@@ -459,7 +458,6 @@ body {
     background-color: #1a1a1a;
 }
 
-/* Ações no mesmo padrão visual de cadastro_professores */
 .bottom-actions {
     display: flex;
     justify-content: space-between;
@@ -496,7 +494,6 @@ body {
 }
 
 
-/* Interações do formulário de cadastro */
 #room-form .buttons button { cursor: pointer; }
 #room-form .buttons button:disabled { opacity: .6; cursor: wait; }
 #room-form .form-message { margin: 12px 0 0; font-size: 13px; }

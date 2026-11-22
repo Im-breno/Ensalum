@@ -468,7 +468,6 @@ body {
   }
 }
 
-/* Ações no mesmo padrão visual de cadastro_professores */
 .bottom-actions {
     display: flex;
     justify-content: space-between;
