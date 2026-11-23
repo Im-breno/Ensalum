@@ -1,6 +1,6 @@
 # Ensalum
 
-O sistema de ensalamento busca otimizar a gestão das salas de uma instituição de ensino, facilitando a consulta de espaços disponíveis e evitando conflitos de horários e reservas. Destinado a professores, alunos e administradores, o sistema permitirá consultar salas por filtros, realizar e cancelar reservas e gerenciar salas, professores e reservas, contribuindo para uma utilização mais eficiente e organizada dos espaços físicos.
+O sistema de ensalamento busca otimizar a gestão das salas de uma instituição de ensino, facilitando a consulta de espaços disponíveis e evitando conflitos de horários e reservas. Destinado a professores, alunos e administradores, o sistema permite consultar salas por filtros, realizar e cancelar reservas e gerenciar salas, professores e recursos, contribuindo para uma utilização mais eficiente e organizada dos espaços físicos.
 
 Projeto final das disciplinas **Linguagens de Programação** e **Aplicações para Web**.
 
@@ -17,29 +17,91 @@ Projeto final das disciplinas **Linguagens de Programação** e **Aplicações p
 - William Geraldo Salum
 - Danilo Boechat Seufitelli
 
-## Como utilizar
+## Tecnologias utilizadas
 
-Complete esta seção quando a primeira versão do sistema estiver disponível:
+- Java 17
+- Spring Boot 4.1.2
+- Spring Web, Spring Data JPA e Spring Security
+- MySQL
+- Maven
+- Hibernate
+- JWT com `java-jwt`
+- Lombok
+- HTML, CSS e JavaScript
+- SpringDoc OpenAPI
 
-### Pré-requisitos
+## Funcionalidades principais
 
-- [Linguagem e versão]
-- [Banco de dados e versão]
-- [Dependências ou ferramentas necessárias]
+- Login de administrador, professor e visitante.
+- Consulta da agenda e das reservas existentes.
+- Busca de salas por data, horário, capacidade mínima e recursos.
+- Criação e cancelamento de reservas.
+- Cadastro e gerenciamento de salas.
+- Cadastro e gerenciamento de professores.
+- Cadastro e gerenciamento de recursos associados às salas.
+- Controle de acesso por perfis com autenticação JWT.
 
-### Instalação e configuração
+## Pré-requisitos
 
-1. [Como instalar as dependências.]
-2. [Como configurar as variáveis de ambiente, sem publicar credenciais.]
-3. Execute o script [database/schema.sql](database/schema.sql) no banco configurado.
+- JDK 17 ou superior.
+- Maven 3.8 ou superior.
+- MySQL 8 ou versão compatível.
+- Navegador web moderno.
 
-### Execução
+## Instalação e configuração
 
-```text
-[Comando para iniciar a aplicação]
+1. Clone o repositório e acesse a pasta do projeto:
+
+```bash
+cd lpi-2026-tp-final-wlp-group-2-main
 ```
 
-Acesse `[URL da aplicação]`.
+2. Configure as variáveis de ambiente no arquivo `src/app/.env`. Não versionar senhas ou tokens reais:
+
+```properties
+DATABASE_USERNAME=root
+DATABASE_PASSWORD=sua_senha_do_mysql
+JWT_SECRET=uma_chave_secreta_local
+ADMIN_EMAIL=admin@ensalum.com
+ADMIN_SENHA=uma_senha_local
+```
+
+Se o arquivo `.env` não existir, copie `.env.example` como ponto de partida:
+
+```bash
+cp .env.example src/app/.env
+```
+
+A configuração do projeto usa o banco em `localhost:3306/ensalum`. Caso necessário, ajuste `src/app/src/main/resources/application.yaml` para o ambiente local.
+
+## Execução
+
+Na pasta da aplicação Spring Boot:
+
+```bash
+cd src/app
+./mvnw spring-boot:run
+```
+
+Se o projeto estiver sem o Maven Wrapper, utilize:
+
+```bash
+cd src/app
+mvn spring-boot:run
+```
+
+A aplicação será iniciada na porta `8081`. Acesse:
+
+- Interface: [http://localhost:8081](http://localhost:8081)
+- Swagger/OpenAPI: [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html)
+
+## Estrutura da aplicação
+
+- `src/app/src/main/java/com/ensalum`: código backend em Spring Boot.
+- `src/app/src/main/resources/static`: telas, estilos e scripts do frontend.
+- `src/app/src/main/resources/application.yaml`: configurações da aplicação e banco.
+- `docs`: requisitos, casos de uso, modelo de dados, testes e diagramas.
+- `docs/templates`: modelos usados como referência para a documentação.
 
 ## Organização do repositório
 
@@ -49,37 +111,4 @@ Acesse `[URL da aplicação]`.
 - [`docs/material-auxiliar/`](docs/material-auxiliar/README.md): PDFs de apoio para o desenvolvimento do projeto.
 - [`docs/uc-diagram/`](docs/uc-diagram/README.md): diagrama de casos de uso em PlantUML e imagem exportada.
 - [`docs/class-diagram/`](docs/class-diagram/README.md): diagrama de classes em PlantUML e imagem exportada.
-- [`src/`](src/README.md): código da aplicação, organizado entre frontend e backend.
-
-## Entregas esperadas
-
-- Sistema funcional de acordo com o tema escolhido.
-- Banco de dados compatível com o código e documentado em `database/schema.sql`.
-- Documentação preenchida na raiz de `docs`.
-- Diagrama de casos de uso e diagrama de classes criados com PlantUML.
-- Plano de testes preenchido com resultados e evidências.
-
-## Calendário das Atividades
-
-- 30/09 - Apresentação dos grupos, sorteio dos temas e orientações sobre os desenvolvimentos e SPRINTS e postagens no GitHub
-- 05/10 - Desenvolvimento dos documentos preparatório para o 1º SPRINT: Apresentação dos documentos: Escopo do Trabalho com sua respectiva descrição e abrangência; Identificação dos atores; Requisitos Funcionais / Não Funcionais; Regras de Negócios; Casos de Uso e suas especificações.
-- 07/10 - Continuação do desenvolvimento dos documentos para apresentação do 1º SPRINT;
-- 14/10 - Apresentação do 1º SPRINT;
-- 19/10 - Desenvolvimento das atividades do 2º SPRINT: Apresentação das Views do projeto em consonância aos Casos de Usos;
-- 21/10 - Continuação do desenvolvimento das Views;
-- 26/10 - Apresentação do 2º SPRINT;
-- 04/11 - Desenvolvimento das classes, respectivos relacionamentos e fluxos de dados; desenvolvimento dos repositórios do BD (Models) e da camada de negócios para tratamento das operações entre BD e Visualizações: Views <-> Negócios <-> Models;
-- 09/11 - Continuação dos desenvolvimentos: Views <-> Negócios <-> Models;
-- 11/11 - Continuação dos desenvolvimentos: Views <-> Negócios <-> Models;
-- 16/11 - Continuação dos desenvolvimentos: Views <-> Negócios <-> Models;
-- 18/11 - Apresentação parcial do projeto em funcionamento: 3º SPRINT;
-- 23/11 - Término dos ajustes apontados na Sprint anterior (se existirem) e preparação para a apresentação final;
-- 25/11 - Apresentação Final dos projetos.
-
-## Antes de entregar
-
-- [ ] Substituí todos os placeholders deste README e dos templates.
-- [ ] Os nomes dos requisitos, código, banco e diagramas são consistentes.
-- [ ] A aplicação pode ser instalada e executada seguindo as instruções acima.
-- [ ] Não há senhas, tokens ou outras credenciais no repositório.
-- [ ] Os testes foram executados e seus resultados foram registrados.
+- [`src/`](src/README.md): código da aplicação e explicação da organização.
