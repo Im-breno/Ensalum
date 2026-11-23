@@ -1,7 +1,12 @@
+
+
 server:
   port: 8081
 
 spring:
+  config:
+    import: optional:file:.env[.properties]
+
   application:
     name: demo2jpa
 
@@ -28,4 +33,4 @@ api:
   admin:
     nome: Administrador
     email: ${ADMIN_EMAIL:admin@ensalum.com}
-    senha: ${ADMIN_SENHA:admin123}
+    senha: ${ADMIN_SENHA:teste123}

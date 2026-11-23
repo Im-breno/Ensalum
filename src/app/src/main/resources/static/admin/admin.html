@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | Ensalum</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="../js/auth.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="menu">
+
+            <div class="logo">
+                <span class="logo-letra">E.</span>
+
+                <div>
+                    <h2>ENSALUM</h2>
+                    <p>PAINEL ADMINISTRATIVO</p>
+                </div>
+            </div>
+
+            <p class="titulo-menu">MENU PRINCIPAL</p>
+
+            <nav>
+                <a href="#inicio" class="ativo">Visão geral</a>
+                <a href="#salas">Salas</a>
+                <a href="#professores">Professores</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#reservas">Reservas</a>
+            </nav>
+
+            <div class="usuario">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <p>PERFIL ADMIN</p>
+                </div>
+            </div>
+
+            <a href="../login/login.html" class="sair" data-logout>↗ Sair da conta</a>
+
+        </aside>
+
+        <main class="conteudo">
+
+            <header class="topo">
+                <p>ENSALUM / <strong>VISÃO GERAL</strong></p>
+                <span>SISTEMA DE SALAS</span>
+            </header>
+
+            <section id="inicio">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">ÁREA ADMINISTRATIVA / 001</p>
+
+                        <h1>Painel geral<span>.</span></h1>
+
+                        <p class="descricao">
+                            Acompanhe os dados do sistema de salas.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="cartoes">
+
+                    <article class="cartao">
+                        <p>SALAS CADASTRADAS</p>
+                        <h2 id="contador-salas">—</h2>
+                        <span>Espaços registrados</span>
+                    </article>
+
+                    <article class="cartao">
+                        <p>PROFESSORES</p>
+                        <h2 id="contador-professores">—</h2>
+                        <span>Contas cadastradas</span>
+                    </article>
+
+                    <article class="cartao">
+                        <p>RESERVAS CADASTRADAS</p>
+                        <h2 id="contador-reservas">—</h2>
+                        <span>Reservas pontuais (não inclui as semanais)</span>
+                    </article>
+
+
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">ACOMPANHAMENTO</p>
+                            <h2>Reservas recentes</h2>
+                        </div>
+
+                        <a href="#reservas" id="ver-todas">Ver todas ↗</a>
+                    </div>
+
+                    <div class="tabela-responsiva">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SALA</th>
+                                    <th>PROFESSOR</th>
+                                    <th>DATA</th>
+                                    <th>HORÁRIO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-reservas-recentes">
+                                <tr><td colspan="4">Carregando reservas...</td></tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </section>
+
+            </section>
+
+            <section id="salas" class="secao-lista">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">GERENCIAMENTO / 002</p>
+                        <h1>Salas<span>.</span></h1>
+
+                        <p class="descricao">
+                            Consulte os espaços disponíveis na instituição.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">LISTA DE ESPAÇOS</p>
+                            <h2>Salas cadastradas</h2>
+                        </div>
+                        <a href="../cadastro_sala/cadastro_sala.html" class="botao">+ Cadastrar sala</a>
+                    </div>
+
+                    <div class="tabela-responsiva">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>IDENTIFICAÇÃO</th>
+                                    <th>CAPACIDADE</th>
+                                    <th>RECURSOS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-salas">
+                                <tr><td colspan="4">Carregando salas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
+            <section id="professores" class="secao-lista">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">GERENCIAMENTO / 003</p>
+                        <h1>Professores<span>.</span></h1>
+
+                        <p class="descricao">
+                            Lista de professores que podem reservar salas.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">CONTAS CADASTRADAS</p>
+                            <h2>Professores</h2>
+                        </div>
+                        <a href="../cadastro_professores/cadastro_professores.html" class="botao">+ Cadastrar professor</a>
+                    </div>
+
+                    <div class="tabela-responsiva">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NOME</th>
+                                    <th>E-MAIL</th>
+                                    <th>STATUS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-professores"><tr><td colspan="4">Carregando professores...</td></tr></tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
+            <section id="recursos" class="secao-lista">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">GERENCIAMENTO / 004</p>
+                        <h1>Recursos<span>.</span></h1>
+
+                        <p class="descricao">
+                            Consulte os recursos disponíveis para utilização nas salas.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">ITENS CADASTRADOS</p>
+                            <h2>Recursos</h2>
+                        </div>
+                        <a href="../cadastro_recursos/cadastro_recursos.html" class="botao">+ Cadastrar recurso</a>
+                    </div>
+
+                    <div class="tabela-responsiva">
+                        <table class="tabela-recursos">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NOME DO RECURSO</th>
+                                    <th>QUANTIDADE DE SALAS</th>
+                                    <th class="coluna-acao">AÇÃO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-recursos"><tr><td colspan="4">Carregando recursos...</td></tr></tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
+            <section id="reservas" class="secao-lista">
+
+                <div class="cabecalho-pagina">
+                    <div>
+                        <p class="subtitulo">GERENCIAMENTO / 005</p>
+                        <h1>Reservas<span>.</span></h1>
+
+                        <p class="descricao">
+                            Consulte as reservas de salas feitas pelos professores.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">REGISTROS DO SISTEMA</p>
+                            <h2>Todas as reservas</h2>
+                        </div>
+                    </div>
+
+                    <div class="tabela-responsiva">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SALA</th>
+                                    <th>PROFESSOR</th>
+                                    <th>DATA</th>
+                                    <th>HORÁRIO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-reservas">
+                                <tr><td colspan="4">Carregando reservas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
+            <section id="reservas-semanais" class="secao-lista">
+
+                <section class="painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <p class="subtitulo">CRONOGRAMA PADRÃO</p>
+                            <h2>Reservas semanais</h2>
+                        </div>
+                    </div>
+
+                    <p class="descricao">
+                        Atividades fixas dos professores, repetidas toda semana. São cadastradas junto com o professor
+                        e não entram no contador de reservas do painel.
+                    </p>
+
+                    <div class="tabela-responsiva">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SALA</th>
+                                    <th>PROFESSOR</th>
+                                    <th>DIA</th>
+                                    <th>HORÁRIO</th>
+                                    <th>DESCRIÇÃO</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-reservas-semanais">
+                                <tr><td colspan="5">Carregando reservas semanais...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </section>
+
+            <footer class="rodape">
+                ENSALUM • SISTEMA DE GERENCIAMENTO DE SALAS
+            </footer>
+
+        </main>
+    </div>
+
+
+<script src="admin.js"></script>
+</body>
+</html>

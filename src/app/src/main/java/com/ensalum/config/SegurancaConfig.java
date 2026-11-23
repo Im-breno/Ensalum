@@ -1,6 +1,7 @@
 package com.ensalum.config;
 
-import lombok.RequiredArgsConstructor;
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -20,7 +21,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @Configuration
 @EnableWebSecurity
@@ -42,6 +43,23 @@ public class SegurancaConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/favicon.ico",
+                                "/admin/**",
+                                "/agenda/**",
+                                "/busca/**",
+                                "/cadastro_professores/**",
+                                "/cadastro_recursos/**",
+                                "/cadastro_sala/**",
+                                "/editar_sala/**",
+                                "/js/**",
+                                "/login/**",
+                                "/menu/**",
+                                "/reserva/**"
+                        ).permitAll()
+                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html","/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/login", "/login/visitante").permitAll()
                         .requestMatchers(HttpMethod.POST, "/professor/criar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/professor").hasRole("ADMIN")
