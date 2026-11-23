@@ -1,138 +1,96 @@
-# Estrutura do código
+# Código da aplicação
 
-A pasta `src` deve conter somente o código da aplicação. Organizem o projeto separando a interface que o usuário acessa (`frontend`) das regras e do acesso aos dados (`backend`).
+A aplicação Ensalum está implementada em `src/app` com uma arquitetura Spring Boot. O backend fornece API REST e também serve os arquivos estáticos do frontend.
 
-O tema pode ser escolhido por cada equipe, mas a organização abaixo deve ser mantida para que o projeto fique fácil de entender e avaliar.
-
-## Estrutura esperada
+## Estrutura atual
 
 ```text
 src/
   README.md
-  frontend/
-    public/
-      index.html
-      assets/
-        css/
-        js/
-        img/
-    views/
-      layout/
-      {{telas ou componentes}}/
-  backend/
-    config/
-      {{configuração sem credenciais}}
-    controllers/
-      {{controladores}}
-    models/
-      {{modelos ou entidades}}
-    repositories/
-      {{consultas e acesso ao banco}}
-    routes/
-      {{rotas, se o projeto utilizar}}
-    services/
-      {{regras de negócio reutilizáveis}}
+  app/
+    pom.xml
+    src/main/
+      java/com/ensalum/
+        IdkbApplication.java
+        config/       # segurança e criação do administrador inicial
+        controller/   # endpoints REST
+        database/
+          model/      # entidades JPA
+          repository/ # consultas e persistência
+        dto/          # objetos de entrada e resposta
+        exception/    # exceções da aplicação
+        handler/      # tratamento global de erros
+        service/      # regras de negócio
+      resources/
+        application.yaml
+        static/       # frontend: HTML, CSS, JavaScript e imagens
+    target/         # arquivos gerados pelo Maven
+  public/           # arquivos públicos antigos
 ```
-
-As pastas e arquivos podem ser adaptados ao framework escolhido, mas a separação entre apresentação, regras de negócio e persistência deve continuar clara.
 
 ## Frontend
 
-O `frontend` contém tudo que o usuário vê e utiliza.
+Os arquivos usados pela aplicação estão em `src/app/src/main/resources/static/`:
 
-### `frontend/public/`
+- `index.html`: página inicial.
+- `login/`: autenticação.
+- `menu/`: navegação principal.
+- `busca/` e `agenda/`: consulta de salas e reservas.
+- `reserva/`: criação de reservas.
+- `cadastro_sala/`, `editar_sala/` e `cadastro_recursos/`: administração de salas e recursos.
+- `cadastro_professores/`: administração de professores.
+- `admin/`: área administrativa.
+- `js/auth.js`: utilidades compartilhadas de autenticação.
 
-É o ponto de entrada público da aplicação. Coloque aqui o arquivo que será acessado pelo servidor web, como `index.html`, além dos recursos públicos.
-
-Não coloque regras de negócio ou consultas SQL diretamente nessa pasta.
-
-### `frontend/public/assets/`
-
-Guarde os arquivos estáticos:
-
-- `css/`: estilos e arquivos de apresentação.
-- `js/`: interações, validações no navegador e chamadas AJAX/fetch.
-- `img/`: imagens usadas pela interface.
-
-### `frontend/views/`
-
-Contém as telas, formulários, tabelas e componentes visuais. As views devem exibir dados recebidos do backend, sem concentrar consultas ao banco ou regras complexas.
+Os arquivos em `src/public/` são protótipos antigos e não são os recursos principais utilizados pelo Spring Boot.
 
 ## Backend
 
-O `backend` contém o processamento da aplicação e não deve depender da estrutura visual das telas.
+O backend segue separação por responsabilidade:
 
-### `backend/config/`
+- `config`: Spring Security, filtro JWT, CORS e inicialização do administrador.
+- `controller`: valida requisições HTTP e seleciona a resposta.
+- `database/model`: entidades persistidas pelo JPA.
+- `database/repository`: consultas em banco com Spring Data JPA.
+- `service`: regras de negócio, disponibilidade e reservas.
+- `dto`: objetos usados na comunicação da API.
+- `exception` e `handler`: respostas padronizadas para erros.
 
-Contém configurações da aplicação, como conexão com o banco e carregamento de variáveis de ambiente.
-
-- Nunca versionem senhas, tokens ou credenciais reais.
-- Usem um arquivo de exemplo, como `.env.example`, quando necessário.
-- A conexão deve utilizar as configurações definidas para o banco em `database/schema.sql`.
-
-### `backend/controllers/`
-
-Recebe as requisições, valida a entrada básica, chama os serviços ou repositórios e decide qual resposta será enviada.
-
-O controller não deve conter toda a regra de negócio nem SQL espalhado.
-
-### `backend/models/`
-
-Representa as entidades do domínio do projeto e seus dados principais. Os nomes devem ser compatíveis com os requisitos e com as tabelas do banco.
-
-Exemplo: para um sistema de eventos, pode existir um modelo `Evento`.
-
-### `backend/repositories/`
-
-Concentra as consultas e operações de persistência. Use consultas parametrizadas e mantenha neste local o código que acessa o MySQL ou outro banco escolhido.
-
-### `backend/routes/`
-
-Use esta pasta quando o projeto possuir rotas organizadas separadamente. Cada rota deve indicar qual controller atende a requisição.
-
-### `backend/services/`
-
-Use para regras de negócio que não pertencem exclusivamente a uma tela, controller ou consulta. Exemplos: cálculo de valores, mudança de status e validações de domínio.
-
-## Fluxo recomendado
+## Fluxo das requisições
 
 ```text
 Usuário
-  -> frontend/public
-  -> frontend/views ou JavaScript
-  -> backend/routes
-  -> backend/controllers
-  -> backend/services
-  -> backend/repositories
-  -> database
+  -> arquivos estáticos em resources/static
+  -> JavaScript e chamadas fetch
+  -> Controller REST
+  -> Service
+  -> Repository JPA
+  -> MySQL
 ```
 
-A resposta deve retornar pelo caminho inverso, sem expor detalhes internos, senhas ou mensagens de erro do banco.
+A autenticação usa JWT e roles `VISITANTE`, `PROFESSOR` e `ADMIN` configuradas em `SegurancaConfig`.
 
-## Integração com o banco
+## Configuração
 
-O arquivo SQL fica fora de `src`, em `database/schema.sql`. Os nomes das tabelas e campos usados no backend devem ser exatamente os mesmos definidos no SQL.
+A configuração principal está em `app/src/main/resources/application.yaml`. As credenciais podem ser informadas por variáveis ou pelo arquivo `src/app/.env`:
 
-A documentação do banco está em [database/readme.md](../database/readme.md).
+```properties
+DATABASE_USERNAME=root
+DATABASE_PASSWORD=sua_senha
+JWT_SECRET=sua_chave_secreta
+ADMIN_EMAIL=admin@ensalum.com
+ADMIN_SENHA=sua_senha
+```
 
-## Regras de organização
+## Execução
 
-- Use nomes de arquivos e classes que indiquem sua responsabilidade.
-- Mantenha uma responsabilidade principal por arquivo.
-- Não misture HTML, SQL e regras complexas no mesmo arquivo.
-- Valide dados no backend mesmo que também exista validação no frontend.
-- Escape dados exibidos na interface para evitar XSS.
-- Use consultas parametrizadas para evitar SQL Injection.
-- Não salve arquivos temporários, senhas ou credenciais no repositório.
-- Atualize a documentação em `docs/` quando alterar o fluxo, os requisitos ou o banco.
+```bash
+cd src/app
+mvn spring-boot:run
+```
 
-## Checklist da equipe
+A aplicação ficará disponível em `http://localhost:8081`.
 
-- [ ] Existe uma separação visível entre `frontend` e `backend`.
-- [ ] O ponto de entrada público está em `frontend/public/`.
-- [ ] As telas estão em `frontend/views/`.
-- [ ] Controllers, modelos, repositórios e serviços estão no backend.
-- [ ] O código não contém credenciais reais.
-- [ ] Os nomes usados no código correspondem ao `database/schema.sql`.
-- [ ] A aplicação pode ser executada seguindo o [guia técnico](../docs/templates/GUIA_TECNICO.md).
-- [ ] Os requisitos, casos de uso e testes estão documentados em `docs/`.
+## Banco de dados
+
+O projeto usa o banco MySQL `ensalum` e JPA/Hibernate. A propriedade `spring.jpa.hibernate.ddl-auto=update` permite criar ou atualizar tabelas durante o desenvolvimento.
